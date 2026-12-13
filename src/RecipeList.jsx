@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import CakeArt, { flavourColour } from './CakeArt.jsx'
+import CakeArt, { flavourColour, CardArt } from './CakeArt.jsx'
 
 const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 const TYPE_LABEL = { entremet: 'Entremet', tart: 'Tart' }
@@ -111,7 +111,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
         {['entremet', 'tart'].map((t) => (
           <button key={t} className="category" onClick={() => goIndex({ type: t })}>
             <span className="category-art">
-              <CakeArt recipe={sample(t)} square />
+              {sample(t).photo ? <img src={sample(t).photo} alt="" /> : <CakeArt recipe={sample(t)} square />}
             </span>
             <span className="category-name">{t === 'tart' ? 'Tarts' : 'Entremet cakes'}</span>
             <span className="category-count">{typeCounts[t]} recipes</span>
@@ -184,9 +184,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
                       onOpen(r.id)
                     }}
                   >
-                    <span className="card-art">
-                      <CakeArt recipe={r} />
-                    </span>
+                    <CardArt recipe={r} />
                     <span className="card-kicker">
                       {TYPE_LABEL[r.type]} · {r.components.length} elements
                     </span>

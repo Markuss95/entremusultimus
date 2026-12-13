@@ -125,7 +125,7 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px)
   margin-bottom: 10px;
   transition: transform 0.4s ease;
 }
-.category-art svg { width: 100%; height: 100%; display: block; }
+.category-art svg, .category-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
 .category:hover .category-art { transform: scale(1.03); }
 .category-name { font-family: var(--serif); font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
 .category-count { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
@@ -250,9 +250,11 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px)
   gap: 40px 24px;
 }
 .card { display: flex; flex-direction: column; text-decoration: none; }
-.card-art { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; margin-bottom: 14px; background: var(--blush); }
+.card-art { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; margin-bottom: 14px; background: var(--blush); }
 .card-art svg, .card-art img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform 0.6s ease; }
 .card:hover .card-art svg, .card:hover .card-art img { transform: scale(1.04); }
+.card-art img.alt { position: absolute; inset: 0; opacity: 0; transition: opacity 0.4s ease, transform 0.6s ease; }
+@media (hover: hover) { .card:hover .card-art img.alt { opacity: 1; } }
 .card-kicker { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
 .card-title { font-family: var(--serif); font-size: 1.45rem; line-height: 1.15; margin-top: 4px; }
 .card-flavours { font-size: 0.85rem; color: var(--accent); margin-top: 6px; }
@@ -310,7 +312,11 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px)
   align-items: start;
 }
 .recipe-art { position: sticky; top: 84px; }
-.recipe-art svg, .recipe-art img { width: 100%; display: block; border-radius: 4px; aspect-ratio: 4 / 5; object-fit: cover; }
+.recipe-art svg { width: 100%; display: block; border-radius: 4px; aspect-ratio: 4 / 5; }
+.recipe-art img { width: 100%; display: block; border-radius: 4px; aspect-ratio: 1; object-fit: cover; background: #fff; }
+.art-tabs { display: flex; justify-content: center; gap: 6px; margin-top: 12px; }
+.art-tabs button { padding: 6px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.art-tabs button.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .art-caption { display: block; margin-top: 8px; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); text-align: center; }
 .recipe-intro h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.05; margin: 0 0 10px; }
 .flavour-line { color: var(--accent); margin: 0 0 22px; letter-spacing: 0.04em; }

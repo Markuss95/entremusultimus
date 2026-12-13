@@ -39,7 +39,7 @@ All recipes live in `src/data/recipes.json`. Each recipe has:
 
 ### Pictures
 
-Each recipe gets an illustrated cross-section drawn from its elements (base, crunch, inserts, mousse, glaze) in flavour colours, so no photos are needed.
-To use a real photo instead, put it in `public/photos/` and add `"photo": "/photos/<file>.jpg"` to that recipe. A 4:5 portrait crop looks best.
+Photos live in `public/photos/` as WebP: `<id>.webp` (whole cake) and `<id>-cut.webp` (cross-section), linked from each recipe's `photo` and `photoCut` fields.
+A recipe without `photo` falls back to an illustrated cross-section drawn from its elements (`src/CakeArt.jsx`).
 
 An ingredient starting with `§` is shown as a small subheading (e.g. "§Dry ingredients").

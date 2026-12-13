@@ -231,10 +231,24 @@ function Tart({ id, recipe, model }) {
   )
 }
 
+export function CardArt({ recipe }) {
+  return (
+    <span className="card-art">
+      {recipe.photo ? (
+        <>
+          <img src={recipe.photo} alt={recipe.title} loading="lazy" />
+          {recipe.photoCut && <img className="alt" src={recipe.photoCut} alt="" loading="lazy" />}
+        </>
+      ) : (
+        <CakeArt recipe={recipe} />
+      )}
+    </span>
+  )
+}
+
 export default function CakeArt({ recipe, className, square = false }) {
   const id = 'ca-' + recipe.id
   const model = cakeModel(recipe)
-  if (recipe.photo) return <img className={className} src={recipe.photo} alt={recipe.title} loading="lazy" />
   return (
     <svg className={className} viewBox={square ? '0 100 400 400' : '0 0 400 500'} preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Illustrated cross-section of ${recipe.title}`}>
       <Patterns id={id} layers={model.layers} />

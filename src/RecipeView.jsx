@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import CakeArt, { layerLegend } from './CakeArt.jsx'
+import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
 
 const anchor = (i) => `c-${i}`
 const pad = (n) => String(n).padStart(2, '0')
@@ -31,9 +31,13 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
   // Ticked ingredients and steps, so she can keep her place while baking.
   const [done, setDone] = useState(() => new Set())
   const [awake, setAwake] = useState(false)
+  const [view, setView] = useState('whole')
   useWakeLock(awake)
   const canWake = typeof navigator !== 'undefined' && 'wakeLock' in navigator
-  useEffect(() => setDone(new Set()), [recipe.id])
+  useEffect(() => {
+    setDone(new Set())
+    setView('whole')
+  }, [recipe.id])
 
   const toggle = (key) =>
     setDone((prev) => {
@@ -63,8 +67,26 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
 
       <section className="recipe-hero">
         <div className="recipe-art">
-          <CakeArt recipe={recipe} />
-          <span className="art-caption">Cross-section illustration</span>
+          {recipe.photo ? (
+            <>
+              <img key={view + recipe.id} src={view === 'cut' && recipe.photoCut ? recipe.photoCut : recipe.photo} alt={recipe.title} />
+              {recipe.photoCut && (
+                <div className="art-tabs" role="tablist">
+                  <button role="tab" aria-selected={view === 'whole'} className={view === 'whole' ? 'on' : ''} onClick={() => setView('whole')}>
+                    Whole cake
+                  </button>
+                  <button role="tab" aria-selected={view === 'cut'} className={view === 'cut' ? 'on' : ''} onClick={() => setView('cut')}>
+                    Cross-section
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <>
+              <CakeArt recipe={recipe} />
+              <span className="art-caption">Cross-section illustration</span>
+            </>
+          )}
         </div>
         <div className="recipe-intro">
           <p className="eyebrow">{recipe.type === 'tart' ? 'Tart' : 'Entremet'}</p>
@@ -186,9 +208,7 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
                     onOpen(r.id)
                   }}
                 >
-                  <span className="card-art">
-                    <CakeArt recipe={r} />
-                  </span>
+                  <CardArt recipe={r} />
                   <span className="card-kicker">{r.type === 'tart' ? 'Tart' : 'Entremet'}</span>
                   <span className="card-title">{r.title}</span>
                 </a>

@@ -224,7 +224,9 @@
      "Decorate with small white flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/apple-cinnamon-cake-with-pecan-vanilla.webp",
+  "photoCut": "/photos/apple-cinnamon-cake-with-pecan-vanilla-cut.webp"
  },
  {
   "id": "halloween-dark-chocolate-cake-with-brown-butter",
@@ -380,7 +382,9 @@
      "Put the cake in the freezer where it needs to set fully overnight"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/halloween-dark-chocolate-cake-with-brown-butter.webp",
+  "photoCut": "/photos/halloween-dark-chocolate-cake-with-brown-butter-cut.webp"
  },
  {
   "id": "strawberry-cheesecake",
@@ -594,7 +598,9 @@
      "Decorate with small white flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/strawberry-cheesecake.webp",
+  "photoCut": "/photos/strawberry-cheesecake-cut.webp"
  },
  {
   "id": "the-ultimate-pistachio-tarts",
@@ -785,7 +791,9 @@
      "Decorate with chocolate straws, leafs and flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/the-ultimate-pistachio-tarts.webp",
+  "photoCut": "/photos/the-ultimate-pistachio-tarts-cut.webp"
  },
  {
   "id": "lemon-cake-with-almond-white-chocolate",
@@ -942,7 +950,9 @@
      "Decorate with flowers fastened with a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/lemon-cake-with-almond-white-chocolate.webp",
+  "photoCut": "/photos/lemon-cake-with-almond-white-chocolate-cut.webp"
  },
  {
   "id": "raspberry-cake-with-vanilla",
@@ -1113,7 +1123,9 @@
      "Decorate with various pink and white flowers with satefy seal"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/raspberry-cake-with-vanilla.webp",
+  "photoCut": "/photos/raspberry-cake-with-vanilla-cut.webp"
  },
  {
   "id": "strawberry-hazelnut-cakes",
@@ -1254,7 +1266,9 @@
      "Finish the cakes with fresh strawberries and flowers."
     ]
    }
-  ]
+  ],
+  "photo": "/photos/strawberry-hazelnut-cakes.webp",
+  "photoCut": "/photos/strawberry-hazelnut-cakes-cut.webp"
  },
  {
   "id": "bounty-cake-with-coconut-chocolate",
@@ -1396,7 +1410,9 @@
      "Place the cake on a cake plate and let it thaw in the fridge for approx. 6 hours"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/bounty-cake-with-coconut-chocolate.webp",
+  "photoCut": "/photos/bounty-cake-with-coconut-chocolate-cut.webp"
  },
  {
   "id": "strawberry-cake-with-vanilla",
@@ -1619,7 +1635,9 @@
      "Decorate with flowers and small green leafs"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/strawberry-cake-with-vanilla.webp",
+  "photoCut": "/photos/strawberry-cake-with-vanilla-cut.webp"
  },
  {
   "id": "lemon-tarts-with-caramel-and-meringue",
@@ -1790,7 +1808,9 @@
      "Decorate the cakes with flowers and green leafs"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/lemon-tarts-with-caramel-and-meringue.webp",
+  "photoCut": "/photos/lemon-tarts-with-caramel-and-meringue-cut.webp"
  },
  {
   "id": "carrot-cake-with-cream-cheese-walnut",
@@ -2022,7 +2042,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/carrot-cake-with-cream-cheese-walnut.webp",
+  "photoCut": "/photos/carrot-cake-with-cream-cheese-walnut-cut.webp"
  },
  {
   "id": "raffaello-cake-with-coconut-almond",
@@ -2165,7 +2187,9 @@
      "Place the cake on a cake plate and let it thaw in the fridge for approx. 4 hours"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/raffaello-cake-with-coconut-almond.webp",
+  "photoCut": "/photos/raffaello-cake-with-coconut-almond-cut.webp"
  },
  {
   "id": "passion-fruit-mango-coconut-petit-gateau",
@@ -2325,7 +2349,9 @@
      "Decorate with flowers and flower leafs fastened with a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/passion-fruit-mango-coconut-petit-gateau.webp",
+  "photoCut": "/photos/passion-fruit-mango-coconut-petit-gateau-cut.webp"
  },
  {
   "id": "tiramisu-cake-tacos-with-coffee-mascarpone-chocolate",
@@ -2512,7 +2538,9 @@
      "To achieve a dark beige color, I have used mainly beige and a little black chocolate coloring powder"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/tiramisu-cake-tacos-with-coffee-mascarpone-chocolate.webp",
+  "photoCut": "/photos/tiramisu-cake-tacos-with-coffee-mascarpone-chocolate-cut.webp"
  },
  {
   "id": "red-velvet-cake-with-cream-cheese-strawberry",
@@ -2715,7 +2743,9 @@
      "Put the cake in the freezer where the surface of the cake needs to set before the buttercream can be added"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/red-velvet-cake-with-cream-cheese-strawberry.webp",
+  "photoCut": "/photos/red-velvet-cake-with-cream-cheese-strawberry-cut.webp"
  },
  {
   "id": "opera-cake-with-chocolate-coffee-almond",
@@ -2956,7 +2986,9 @@
      "Freeze the cake overnight"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/opera-cake-with-chocolate-coffee-almond.webp",
+  "photoCut": "/photos/opera-cake-with-chocolate-coffee-almond-cut.webp"
  },
  {
   "id": "pistachio-tart-with-milk-chocolate",
@@ -3084,7 +3116,9 @@
      "Edible flowers and a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/pistachio-tart-with-milk-chocolate.webp",
+  "photoCut": "/photos/pistachio-tart-with-milk-chocolate-cut.webp"
  },
  {
   "id": "pumpkin-cake-with-brown-butter-mascarpone",
@@ -3250,7 +3284,9 @@
      "Black food coloring powder"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/pumpkin-cake-with-brown-butter-mascarpone.webp",
+  "photoCut": "/photos/pumpkin-cake-with-brown-butter-mascarpone-cut.webp"
  },
  {
   "id": "triple-chocolate-cake",
@@ -3377,7 +3413,9 @@
      "Chocolate spire (12 cm diameter)"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/triple-chocolate-cake.webp",
+  "photoCut": "/photos/triple-chocolate-cake-cut.webp"
  },
  {
   "id": "apple-crumble-cinnamon-cake-with-chantilly-cream",
@@ -3545,7 +3583,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/apple-crumble-cinnamon-cake-with-chantilly-cream.webp",
+  "photoCut": "/photos/apple-crumble-cinnamon-cake-with-chantilly-cream-cut.webp"
  },
  {
   "id": "mango-tart-with-vanilla",
@@ -3697,7 +3737,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/mango-tart-with-vanilla.webp",
+  "photoCut": "/photos/mango-tart-with-vanilla-cut.webp"
  },
  {
   "id": "pistachio-tarts-with-raspberry",
@@ -3814,7 +3856,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/pistachio-tarts-with-raspberry.webp",
+  "photoCut": "/photos/pistachio-tarts-with-raspberry-cut.webp"
  },
  {
   "id": "the-ultimate-pistachio-cake",
@@ -3984,7 +4028,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/the-ultimate-pistachio-cake.webp",
+  "photoCut": "/photos/the-ultimate-pistachio-cake-cut.webp"
  },
  {
   "id": "oreo-cake-with-caramel-chocolate",
@@ -4116,7 +4162,9 @@
      "Place the cake on a cake plate and let it thaw in the fridge for approx. 6 hours"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/oreo-cake-with-caramel-chocolate.webp",
+  "photoCut": "/photos/oreo-cake-with-caramel-chocolate-cut.webp"
  },
  {
   "id": "blueberry-cake-with-earl-grey-tea",
@@ -4252,7 +4300,9 @@
      "Decorate with various purple flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/blueberry-cake-with-earl-grey-tea.webp",
+  "photoCut": "/photos/blueberry-cake-with-earl-grey-tea-cut.webp"
  },
  {
   "id": "nutella-cake-with-raspberry-hazelnut",
@@ -4418,7 +4468,9 @@
      "Put the cake back in the fridge until you are ready to decorate the cake"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/nutella-cake-with-raspberry-hazelnut.webp",
+  "photoCut": "/photos/nutella-cake-with-raspberry-hazelnut-cut.webp"
  },
  {
   "id": "bounty-tarts-with-coconut-chocolate",
@@ -4592,7 +4644,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/bounty-tarts-with-coconut-chocolate.webp",
+  "photoCut": "/photos/bounty-tarts-with-coconut-chocolate-cut.webp"
  },
  {
   "id": "new-year-s-cake-with-passion-fruit-and-milk-chocolate",
@@ -4767,7 +4821,9 @@
      "Decorate with shimmer pearls"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/new-year-s-cake-with-passion-fruit-and-milk-chocolate.webp",
+  "photoCut": "/photos/new-year-s-cake-with-passion-fruit-and-milk-chocolate-cut.webp"
  },
  {
   "id": "raspberry-cake-with-lemon-and-white-chocolate",
@@ -4907,7 +4963,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/raspberry-cake-with-lemon-and-white-chocolate.webp",
+  "photoCut": "/photos/raspberry-cake-with-lemon-and-white-chocolate-cut.webp"
  },
  {
   "id": "chocolate-tarts-with-salted-caramel",
@@ -5017,7 +5075,9 @@
      "Decorate with different flower leaves fastened with a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/chocolate-tarts-with-salted-caramel.webp",
+  "photoCut": "/photos/chocolate-tarts-with-salted-caramel-cut.webp"
  },
  {
   "id": "banana-peanut-butter-cake",
@@ -5167,7 +5227,9 @@
      "Flowers and a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/banana-peanut-butter-cake.webp",
+  "photoCut": "/photos/banana-peanut-butter-cake-cut.webp"
  },
  {
   "id": "caramel-cake-with-raspberry",
@@ -5319,7 +5381,9 @@
      "Flowers and a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/caramel-cake-with-raspberry.webp",
+  "photoCut": "/photos/caramel-cake-with-raspberry-cut.webp"
  },
  {
   "id": "mango-cake-with-vanilla",
@@ -5507,7 +5571,9 @@
      "Place the last ribbon on top of the cake around the ring"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/mango-cake-with-vanilla.webp",
+  "photoCut": "/photos/mango-cake-with-vanilla-cut.webp"
  },
  {
   "id": "coffee-cakes-with-hazelnut-and-chocolate",
@@ -5635,7 +5701,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/coffee-cakes-with-hazelnut-and-chocolate.webp",
+  "photoCut": "/photos/coffee-cakes-with-hazelnut-and-chocolate-cut.webp"
  },
  {
   "id": "mango-cakes-with-coconut-lime-and-white-chocolate",
@@ -5787,7 +5855,9 @@
      "Decorate with chocolate swirls, flowers and small leafs"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/mango-cakes-with-coconut-lime-and-white-chocolate.webp",
+  "photoCut": "/photos/mango-cakes-with-coconut-lime-and-white-chocolate-cut.webp"
  },
  {
   "id": "blueberry-cake-with-vanilla-and-lemon",
@@ -5925,7 +5995,9 @@
      "Flowers (I have used forget-me-not flowers) and a little glucose syrup"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/blueberry-cake-with-vanilla-and-lemon.webp",
+  "photoCut": "/photos/blueberry-cake-with-vanilla-and-lemon-cut.webp"
  },
  {
   "id": "cherry-cake-with-pistachio-and-white-chocolate",
@@ -6080,7 +6152,9 @@
      "Flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/cherry-cake-with-pistachio-and-white-chocolate.webp",
+  "photoCut": "/photos/cherry-cake-with-pistachio-and-white-chocolate-cut.webp"
  },
  {
   "id": "lemon-poppy-seed-cake-with-white-chocolate",
@@ -6242,7 +6316,9 @@
      "Flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/lemon-poppy-seed-cake-with-white-chocolate.webp",
+  "photoCut": "/photos/lemon-poppy-seed-cake-with-white-chocolate-cut.webp"
  },
  {
   "id": "valentine-s-day-cake-with-strawberry-vanilla-and-hazelnut",
@@ -6426,7 +6502,9 @@
      "Flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/valentine-s-day-cake-with-strawberry-vanilla-and-hazelnut.webp",
+  "photoCut": "/photos/valentine-s-day-cake-with-strawberry-vanilla-and-hazelnut-cut.webp"
  },
  {
   "id": "new-year-s-eve-cake-with-caramel-and-passion-fruit",
@@ -6581,7 +6659,9 @@
      "Gold dust powder"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/new-year-s-eve-cake-with-caramel-and-passion-fruit.webp",
+  "photoCut": "/photos/new-year-s-eve-cake-with-caramel-and-passion-fruit-cut.webp"
  },
  {
   "id": "orange-cakes-with-milk-chocolate-and-dark-chocolate",
@@ -6758,7 +6838,9 @@
      "Place the chocolate dots on top of the cakes"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/orange-cakes-with-milk-chocolate-and-dark-chocolate.webp",
+  "photoCut": "/photos/orange-cakes-with-milk-chocolate-and-dark-chocolate-cut.webp"
  },
  {
   "id": "red-currant-cake-with-basil-and-hazelnut",
@@ -6936,7 +7018,9 @@
      "Decorate with fresh red currant and flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/red-currant-cake-with-basil-and-hazelnut.webp",
+  "photoCut": "/photos/red-currant-cake-with-basil-and-hazelnut-cut.webp"
  },
  {
   "id": "caramel-cake-with-vanilla-and-almond",
@@ -7111,7 +7195,9 @@
      "Freeze the cake overnight"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/caramel-cake-with-vanilla-and-almond.webp",
+  "photoCut": "/photos/caramel-cake-with-vanilla-and-almond-cut.webp"
  },
  {
   "id": "raspberry-tarts-with-passion-fruit-and-white-chocolate",
@@ -7207,7 +7293,9 @@
      "Decorate with flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/raspberry-tarts-with-passion-fruit-and-white-chocolate.webp",
+  "photoCut": "/photos/raspberry-tarts-with-passion-fruit-and-white-chocolate-cut.webp"
  },
  {
   "id": "chocolate-cake-with-dark-chocolate-milk-chocolate-and-hazelnut",
@@ -7337,7 +7425,9 @@
      "Place the cake on a plate and let it thaw in the fridge for approx. 6 hours"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/chocolate-cake-with-dark-chocolate-milk-chocolate-and-hazelnut.webp",
+  "photoCut": "/photos/chocolate-cake-with-dark-chocolate-milk-chocolate-and-hazelnut-cut.webp"
  },
  {
   "id": "passionfruit-cake-with-mango-and-milk-chocolate",
@@ -7484,7 +7574,9 @@
      "Place the frozen spiral on top of the cake"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/passionfruit-cake-with-mango-and-milk-chocolate.webp",
+  "photoCut": "/photos/passionfruit-cake-with-mango-and-milk-chocolate-cut.webp"
  },
  {
   "id": "mango-cakes-with-vanilla",
@@ -7599,7 +7691,9 @@
      "Decorate with editable flowers"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/mango-cakes-with-vanilla.webp",
+  "photoCut": "/photos/mango-cakes-with-vanilla-cut.webp"
  },
  {
   "id": "gingerbread-chocolate-cake-with-hazelnut",
@@ -7770,6 +7864,8 @@
      "Attach the red chocolate circle to the chocolate ribbons using a little melted chocolate and cooling spray"
     ]
    }
-  ]
+  ],
+  "photo": "/photos/gingerbread-chocolate-cake-with-hazelnut.webp",
+  "photoCut": "/photos/gingerbread-chocolate-cake-with-hazelnut-cut.webp"
  }
 ]
