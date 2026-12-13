@@ -12,8 +12,10 @@ const area = (p) => (p.shape === 'rect' ? n(p.w) * n(p.l) : Math.PI * (n(p.d) / 
 const panKey = (p) => (p.shape === 'rect' ? `r${n(p.w)}x${n(p.l)}` : `c${n(p.d)}`)
 
 function PanInput({ label, pan, onChange, t }) {
-  const numField = (key, aria) => (
-    <input
+  const numField = (key, aria, caption) => (
+    <label className="dim">
+      <span className="dim-label">{caption}</span>
+      <input
       type="number"
       inputMode="decimal"
       min="1"
@@ -22,7 +24,8 @@ function PanInput({ label, pan, onChange, t }) {
       value={pan[key]}
       aria-label={aria}
       onChange={(e) => onChange({ ...pan, [key]: e.target.value })}
-    />
+      />
+    </label>
   )
   return (
     <div className="pan">
@@ -40,15 +43,14 @@ function PanInput({ label, pan, onChange, t }) {
       <div className="pan-dims">
         {pan.shape === 'round' ? (
           <>
-            <span className="small">Ø</span>
-            {numField('d', t('diameter'))}
+            {numField('d', t('diameter'), t('diameterShort'))}
             <span className="small">cm</span>
           </>
         ) : (
           <>
-            {numField('w', t('width'))}
+            {numField('w', t('width'), t('widthShort'))}
             <span className="small">×</span>
-            {numField('l', t('length'))}
+            {numField('l', t('length'), t('lengthShort'))}
             <span className="small">cm</span>
           </>
         )}

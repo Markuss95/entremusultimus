@@ -597,3 +597,7 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
 .pan-dims { display: flex; align-items: center; gap: 6px; }
 .pan-dims input { width: 64px; font: inherit; font-size: 0.95rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; color: var(--ink); }
 @media (max-width: 420px) { .pan-arrow { display: none; } .pans { flex-direction: column; align-items: stretch; } }
+.pan-dims { align-items: flex-end; }
+.pan-dims > .small { padding-bottom: 8px; }
+.dim { display: flex; flex-direction: column; gap: 3px; }
+.dim-label { font-size: 0.7rem; color: var(--muted); }
