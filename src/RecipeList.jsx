@@ -2,6 +2,16 @@ import { useEffect, useMemo, useState } from 'react'
 import CakeArt, { flavourColour, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
 
+const TYPES = ['entremet', 'tart', 'kolac']
+const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci' }
+// Stand-in drawing for a category that has no recipes yet.
+const PLACEHOLDER = {
+  id: 'kolac-placeholder',
+  title: 'Cake',
+  type: 'kolac',
+  tags: ['Chocolate', 'Vanilla'],
+  components: [{ name: 'Sponge' }, { name: 'Cream' }, { name: 'Sponge' }, { name: 'Chocolate glaze' }],
+}
 const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 function Filters({ id, filters, set, tagCounts, typeCounts, onReset, canEdit }) {
@@ -16,6 +26,7 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset, canEdit }) 
           ['all', tx('allRecipes')],
           ['entremet', tx('entremets')],
           ['tart', tx('tarts')],
+          ['kolac', tx('kolaci')],
         ].map(([v, label]) => (
           <label key={v} className="check">
             <input type="radio" name={`type-${id}`} checked={type === v} onChange={() => set({ type: v })} />
@@ -71,8 +82,8 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
   }, [sheet])
 
   const typeCounts = useMemo(() => {
-    const c = { all: recipes.length, entremet: 0, tart: 0 }
-    for (const r of recipes) c[r.type]++
+    const c = { all: recipes.length, entremet: 0, tart: 0, kolac: 0 }
+    for (const r of recipes) c[r.type] = (c[r.type] || 0) + 1
     return c
   }, [recipes])
 
@@ -133,12 +144,12 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
       </section>
 
       <section className="categories" aria-label="Browse">
-        {['entremet', 'tart'].map((t) => (
+        {TYPES.map((t) => (
           <button key={t} className="category" onClick={() => goIndex({ type: t })}>
             <span className="category-art">
-              {sample(t).photo ? <img src={sample(t).photo} alt="" /> : <CakeArt recipe={sample(t)} square />}
+              {sample(t)?.photo ? <img src={sample(t).photo} alt="" /> : <CakeArt recipe={sample(t) || PLACEHOLDER} square />}
             </span>
-            <span className="category-name">{t === 'tart' ? tx('tarts') : tx('entremetCakes')}</span>
+            <span className="category-name">{tx(PLURAL[t])}</span>
             <span className="category-count">{tx('recipes', typeCounts[t])}</span>
           </button>
         ))}
@@ -193,7 +204,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
               <div className="active">
                 {type !== 'all' && (
                   <button className="pill" onClick={() => set({ type: 'all' })}>
-                    {type === 'tart' ? tx('tarts') : tx('entremets')} ×
+                    {tx(PLURAL[type])} ×
                   </button>
                 )}
                 {made !== 'any' && (
@@ -233,7 +244,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
             </ul>
             {results.length === 0 && (
               <div className="empty">
-                <p>{tx('none')}</p>
+                <p>{type !== 'all' && typeCounts[type] === 0 ? tx('emptyType') : tx('none')}</p>
                 <button className="btn-outline" onClick={reset}>
                   {tx('reset')}
                 </button>

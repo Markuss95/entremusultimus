@@ -3,6 +3,7 @@ import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
 import { Journal, ShoppingList } from './RecipeExtras.jsx'
 
+const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci' }
 const anchor = (i) => `c-${i}`
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -65,7 +66,7 @@ export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) 
   return (
     <main className="recipe">
       <div className="crumbs">
-        <a href="#/">{t('crumbs')}</a> <span>/</span> {recipe.type === 'tart' ? t('tarts') : t('entremets')}
+        <a href="#/">{t('crumbs')}</a> <span>/</span> {t(PLURAL[recipe.type] || 'entremets')}
       </div>
 
       <section className="recipe-hero">

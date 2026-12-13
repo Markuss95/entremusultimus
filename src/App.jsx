@@ -150,6 +150,9 @@ export default function App() {
         <nav>
           <button onClick={() => browse('entremet')}>{t('entremets')}</button>
           <button onClick={() => browse('tart')}>{t('tarts')}</button>
+          <button className="hide-sm" onClick={() => browse('kolac')}>
+            {t('kolaci')}
+          </button>
           <button className="hide-sm" onClick={() => browse('all')}>
             {t('allRecipes')}
           </button>

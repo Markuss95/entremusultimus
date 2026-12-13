@@ -147,6 +147,7 @@ export default function RecipeEditor({ recipe, recipes, isBase }) {
             <select value={form.type} onChange={(e) => set({ type: e.target.value })}>
               <option value="entremet">{t('entremet')}</option>
               <option value="tart">{t('tart')}</option>
+              <option value="kolac">{t('kolac')}</option>
             </select>
           </label>
           <label className="field">
