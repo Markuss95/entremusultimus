@@ -1,6 +1,7 @@
 // Draws an original, illustrated cross-section of each recipe from its
 // components: base and crunch at the bottom, inserts inside the mousse,
 // glaze on top, and fruit or flowers as decoration. Tarts get a pastry shell.
+import { useLang } from './i18n.jsx'
 
 const FLAVOURS = [
   [/oreo/i, '#3a312d'],
@@ -232,11 +233,12 @@ function Tart({ id, recipe, model }) {
 }
 
 export function CardArt({ recipe }) {
+  const { tr } = useLang()
   return (
     <span className="card-art">
       {recipe.photo ? (
         <>
-          <img src={recipe.photo} alt={recipe.title} loading="lazy" />
+          <img src={recipe.photo} alt={tr(recipe.title)} loading="lazy" />
           {recipe.photoCut && <img className="alt" src={recipe.photoCut} alt="" loading="lazy" />}
         </>
       ) : (

@@ -43,3 +43,10 @@ Photos live in `public/photos/` as WebP: `<id>.webp` (whole cake) and `<id>-cut.
 A recipe without `photo` falls back to an illustrated cross-section drawn from its elements (`src/CakeArt.jsx`).
 
 An ingredient starting with `§` is shown as a small subheading (e.g. "§Dry ingredients").
+
+## Languages
+
+The app is in English by default, with a Croatian switch (EN | HR) in the header that is remembered on the device.
+Interface text lives in `src/i18n.jsx`. Recipe text is translated through `src/data/recipes.hr.json`, which maps each
+English string in `recipes.json` to its Croatian version and is loaded only when Croatian is picked. If you add or
+edit a recipe, add the new English strings and their translations there too; anything missing falls back to English.

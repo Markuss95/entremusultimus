@@ -1,20 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import CakeArt, { flavourColour, CardArt } from './CakeArt.jsx'
+import { useLang } from './i18n.jsx'
 
 const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
-const TYPE_LABEL = { entremet: 'Entremet', tart: 'Tart' }
 
 function Filters({ id, filters, set, tagCounts, typeCounts, onReset }) {
   const { type, tags } = filters
+  const { t: tx, tr } = useLang()
   const toggleTag = (t) => set({ tags: tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t] })
   return (
     <div className="filter-groups">
       <fieldset>
-        <legend>Type</legend>
+        <legend>{tx('type')}</legend>
         {[
-          ['all', 'All recipes'],
-          ['entremet', 'Entremets'],
-          ['tart', 'Tarts'],
+          ['all', tx('allRecipes')],
+          ['entremet', tx('entremets')],
+          ['tart', tx('tarts')],
         ].map(([v, label]) => (
           <label key={v} className="check">
             <input type="radio" name={`type-${id}`} checked={type === v} onChange={() => set({ type: v })} />
@@ -24,18 +25,18 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset }) {
         ))}
       </fieldset>
       <fieldset>
-        <legend>Flavour</legend>
+        <legend>{tx('flavour')}</legend>
         {tagCounts.map(([t, n]) => (
           <label key={t} className={'check' + (n === 0 && !tags.includes(t) ? ' off' : '')}>
             <input type="checkbox" checked={tags.includes(t)} onChange={() => toggleTag(t)} />
             <i className="dot" style={{ background: flavourColour(t) }} />
-            <span>{t}</span>
+            <span>{tr(t)}</span>
             <em>{n}</em>
           </label>
         ))}
       </fieldset>
       <button className="btn-outline" onClick={onReset}>
-        Reset filters
+        {tx('reset')}
       </button>
     </div>
   )
@@ -44,6 +45,7 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset }) {
 export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
   const { type, tags, query } = filters
   const [sheet, setSheet] = useState(false)
+  const { t: tx, tr } = useLang()
   const set = (patch) => setFilters({ ...filters, ...patch })
   const reset = () => setFilters({ type: 'all', tags: [], query: '' })
 
@@ -75,10 +77,11 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
     return byType.filter((r) => {
       if (!tags.every((t) => r.tags.includes(t))) return false
       if (!q) return true
-      const hay = normalize(r.title + ' ' + r.tags.join(' ') + ' ' + r.components.map((c) => c.name).join(' '))
+      const words = [r.title, tr(r.title), ...r.tags, ...r.tags.map(tr), ...r.components.flatMap((c) => [c.name, tr(c.name)])]
+      const hay = normalize(words.filter(Boolean).join(' '))
       return q.split(/\s+/).every((w) => hay.includes(w))
     })
-  }, [byType, tags, query])
+  }, [byType, tags, query, tr])
 
   const topFlavours = useMemo(() => {
     const total = new Map()
@@ -96,15 +99,13 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
   return (
     <main>
       <section className="hero">
-        <p className="eyebrow">The recipe collection</p>
+        <p className="eyebrow">{tx('eyebrow')}</p>
         <h1>
-          Entremets &amp; tarts,
+          {tx('heroA')}
           <br />
-          <em>layer by layer</em>
+          <em>{tx('heroB')}</em>
         </h1>
-        <p className="lede">
-          {recipes.length} recipes for glazed entremets, petit gâteaux and tarts, with every element written out step by step.
-        </p>
+        <p className="lede">{tx('lede', recipes.length)}</p>
       </section>
 
       <section className="categories" aria-label="Browse">
@@ -113,19 +114,19 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
             <span className="category-art">
               {sample(t).photo ? <img src={sample(t).photo} alt="" /> : <CakeArt recipe={sample(t)} square />}
             </span>
-            <span className="category-name">{t === 'tart' ? 'Tarts' : 'Entremet cakes'}</span>
-            <span className="category-count">{typeCounts[t]} recipes</span>
+            <span className="category-name">{t === 'tart' ? tx('tarts') : tx('entremetCakes')}</span>
+            <span className="category-count">{tx('recipes', typeCounts[t])}</span>
           </button>
         ))}
       </section>
 
-      <section className="flavours" aria-label="Browse by flavour">
-        <h2 className="section-title">Browse by flavour</h2>
+      <section className="flavours" aria-label={tx('browseFlavour')}>
+        <h2 className="section-title">{tx('browseFlavour')}</h2>
         <div className="flavour-row">
           {topFlavours.map(([t, n]) => (
             <button key={t} className="flavour" onClick={() => goIndex({ tags: [t] })}>
               <span className="flavour-dot" style={{ background: flavourColour(t) }} />
-              <span className="flavour-name">{t}</span>
+              <span className="flavour-name">{tr(t)}</span>
               <span className="flavour-count">{n}</span>
             </button>
           ))}
@@ -134,17 +135,18 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
 
       <section id="index" className="index">
         <div className="index-head">
-          <h2 className="section-title">Recipe index</h2>
+          <h2 className="section-title">{tx('index')}</h2>
           <div className="search-row">
             <input
               className="search"
               type="search"
-              placeholder="Search recipes or elements…"
+              placeholder={tx('search')}
               value={query}
               onChange={(e) => set({ query: e.target.value })}
             />
             <button className="btn-filter" onClick={() => setSheet(true)}>
-              Filter{activeCount > 0 && <span className="badge-count">{activeCount}</span>}
+              {tx('filter')}
+              {activeCount > 0 && <span className="badge-count">{activeCount}</span>}
             </button>
           </div>
         </div>
@@ -156,18 +158,16 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
 
           <div>
             <div className="result-bar">
-              <span>
-                {results.length} {results.length === 1 ? 'recipe' : 'recipes'}
-              </span>
+              <span>{tx('recipes', results.length)}</span>
               <div className="active">
                 {type !== 'all' && (
                   <button className="pill" onClick={() => set({ type: 'all' })}>
-                    {type === 'tart' ? 'Tarts' : 'Entremets'} ×
+                    {type === 'tart' ? tx('tarts') : tx('entremets')} ×
                   </button>
                 )}
                 {tags.map((t) => (
                   <button key={t} className="pill" onClick={() => set({ tags: tags.filter((x) => x !== t) })}>
-                    {t} ×
+                    {tr(t)} ×
                   </button>
                 ))}
               </div>
@@ -186,19 +186,19 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
                   >
                     <CardArt recipe={r} />
                     <span className="card-kicker">
-                      {TYPE_LABEL[r.type]} · {r.components.length} elements
+                      {tx(r.type)} · {tx('elements', r.components.length)}
                     </span>
-                    <span className="card-title">{r.title}</span>
-                    <span className="card-flavours">{r.tags.join(' · ')}</span>
+                    <span className="card-title">{tr(r.title)}</span>
+                    <span className="card-flavours">{r.tags.map(tr).join(' · ')}</span>
                   </a>
                 </li>
               ))}
             </ul>
             {results.length === 0 && (
               <div className="empty">
-                <p>No recipe matches all of these filters.</p>
+                <p>{tx('none')}</p>
                 <button className="btn-outline" onClick={reset}>
-                  Reset filters
+                  {tx('reset')}
                 </button>
               </div>
             )}
@@ -208,16 +208,16 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
 
       <div className={'sheet' + (sheet ? ' open' : '')} aria-hidden={!sheet}>
         <div className="sheet-backdrop" onClick={() => setSheet(false)} />
-        <div className="sheet-panel" role="dialog" aria-label="Filters">
+        <div className="sheet-panel" role="dialog" aria-label={tx('filterRecipes')}>
           <div className="sheet-head">
-            <strong>Filter recipes</strong>
+            <strong>{tx('filterRecipes')}</strong>
             <button className="link" onClick={() => setSheet(false)}>
-              Done
+              {tx('done')}
             </button>
           </div>
           <Filters id="sheet" filters={filters} set={set} tagCounts={tagCounts} typeCounts={typeCounts} onReset={reset} />
           <button className="btn-solid" onClick={() => setSheet(false)}>
-            Show {results.length} {results.length === 1 ? 'recipe' : 'recipes'}
+            {tx('show', results.length)}
           </button>
         </div>
       </div>

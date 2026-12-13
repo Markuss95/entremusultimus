@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
+import { useLang } from './i18n.jsx'
 
 const anchor = (i) => `c-${i}`
 const pad = (n) => String(n).padStart(2, '0')
@@ -32,6 +33,7 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
   const [done, setDone] = useState(() => new Set())
   const [awake, setAwake] = useState(false)
   const [view, setView] = useState('whole')
+  const { t, tr } = useLang()
   useWakeLock(awake)
   const canWake = typeof navigator !== 'undefined' && 'wakeLock' in navigator
   useEffect(() => {
@@ -62,21 +64,21 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
   return (
     <main className="recipe">
       <div className="crumbs">
-        <a href="#/">Recipes</a> <span>/</span> {recipe.type === 'tart' ? 'Tarts' : 'Entremets'}
+        <a href="#/">{t('crumbs')}</a> <span>/</span> {recipe.type === 'tart' ? t('tarts') : t('entremets')}
       </div>
 
       <section className="recipe-hero">
         <div className="recipe-art">
           {recipe.photo ? (
             <>
-              <img key={view + recipe.id} src={view === 'cut' && recipe.photoCut ? recipe.photoCut : recipe.photo} alt={recipe.title} />
+              <img key={view + recipe.id} src={view === 'cut' && recipe.photoCut ? recipe.photoCut : recipe.photo} alt={tr(recipe.title)} />
               {recipe.photoCut && (
                 <div className="art-tabs" role="tablist">
                   <button role="tab" aria-selected={view === 'whole'} className={view === 'whole' ? 'on' : ''} onClick={() => setView('whole')}>
-                    Whole cake
+                    {t('whole')}
                   </button>
                   <button role="tab" aria-selected={view === 'cut'} className={view === 'cut' ? 'on' : ''} onClick={() => setView('cut')}>
-                    Cross-section
+                    {t('cut')}
                   </button>
                 </div>
               )}
@@ -84,29 +86,29 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
           ) : (
             <>
               <CakeArt recipe={recipe} />
-              <span className="art-caption">Cross-section illustration</span>
+              <span className="art-caption">{t('illustration')}</span>
             </>
           )}
         </div>
         <div className="recipe-intro">
-          <p className="eyebrow">{recipe.type === 'tart' ? 'Tart' : 'Entremet'}</p>
-          <h1>{recipe.title}</h1>
-          <p className="flavour-line">{recipe.tags.join(' · ')}</p>
+          <p className="eyebrow">{t(recipe.type)}</p>
+          <h1>{tr(recipe.title)}</h1>
+          <p className="flavour-line">{recipe.tags.map(tr).join(' · ')}</p>
           <dl className="facts">
             {recipe.servings && (
               <div>
-                <dt>Serves</dt>
-                <dd>{recipe.servings.split('(')[0].trim()}</dd>
+                <dt>{t('serves')}</dt>
+                <dd>{tr(recipe.servings).split('(')[0].trim()}</dd>
               </div>
             )}
             <div>
-              <dt>Elements</dt>
+              <dt>{t('elementsLabel')}</dt>
               <dd>{legend.length}</dd>
             </div>
           </dl>
-          {recipe.servings.includes('(') && <p className="small">{recipe.servings}</p>}
+          {recipe.servings.includes('(') && <p className="small">{tr(recipe.servings)}</p>}
 
-          <h2 className="mini-title">Elements</h2>
+          <h2 className="mini-title">{t('elementsLabel')}</h2>
           <ol className="legend">
             {recipe.components.map((c, i) =>
               c.name ? (
@@ -114,7 +116,7 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
                   <button onClick={() => jump(i)}>
                     <i style={{ background: legend.find((l) => l.name === c.name)?.colour || '#d9c9b8' }} />
                     <span className="num">{pad(numbered[i])}</span>
-                    {c.name}
+                    {tr(c.name)}
                   </button>
                 </li>
               ) : null,
@@ -124,44 +126,44 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
           <div className="tools">
             {recipe.video && (
               <a className="btn-outline" href={recipe.video} target="_blank" rel="noreferrer">
-                Watch the video ↗
+                {t('video')}
               </a>
             )}
             {canWake && (
               <label className="toggle">
                 <input type="checkbox" checked={awake} onChange={(e) => setAwake(e.target.checked)} />
                 <span className="track" />
-                Keep screen on
+                {t('awake')}
               </label>
             )}
           </div>
         </div>
       </section>
 
-      <p className="hint">Tap an ingredient or step to tick it off as you go.</p>
+      <p className="hint">{t('hint')}</p>
 
       {recipe.components.map((c, ci) => (
         <section key={ci} id={anchor(ci)} className="element">
           <header className="element-head">
             <span className="element-num">{c.name ? pad(numbered[ci]) : '—'}</span>
-            <h2>{c.name || 'Before you start'}</h2>
+            <h2>{c.name ? tr(c.name) : t('before')}</h2>
           </header>
           <div className={'element-body' + (c.ingredients?.length && c.steps?.length ? ' split' : '')}>
             {c.ingredients?.length > 0 && (
               <div className="ingredients">
-                {c.steps?.length > 0 && <h3>Ingredients</h3>}
+                {c.steps?.length > 0 && <h3>{t('ingredients')}</h3>}
                 <ul>
                   {c.ingredients.map((ing, ii) => {
                     if (ing.startsWith('§'))
                       return (
                         <li key={ii} className="subhead">
-                          {ing.slice(1)}
+                          {tr(ing).slice(1)}
                         </li>
                       )
                     const key = `${ci}-i-${ii}`
                     return (
                       <li key={ii} className={done.has(key) ? 'done' : ''} onClick={() => toggle(key)}>
-                        {ing}
+                        {tr(ing)}
                       </li>
                     )
                   })}
@@ -170,13 +172,13 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
             )}
             {c.steps?.length > 0 && (
               <div className="steps">
-                {c.ingredients?.length > 0 && <h3>Method</h3>}
+                {c.ingredients?.length > 0 && <h3>{t('method')}</h3>}
                 <ol>
                   {c.steps.map((s, si) => {
                     const key = `${ci}-s-${si}`
                     return (
                       <li key={si} className={done.has(key) ? 'done' : ''} onClick={() => toggle(key)}>
-                        {s}
+                        {tr(s)}
                       </li>
                     )
                   })}
@@ -186,8 +188,8 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
           </div>
           {c.notes?.length > 0 && (
             <aside className="notes">
-              {c.notes.map((t, i) => (
-                <p key={i}>{t}</p>
+              {c.notes.map((note, i) => (
+                <p key={i}>{tr(note)}</p>
               ))}
             </aside>
           )}
@@ -196,7 +198,7 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
 
       {related.length > 0 && (
         <section className="related">
-          <h2 className="section-title">You might also like</h2>
+          <h2 className="section-title">{t('related')}</h2>
           <ul className="grid related-grid">
             {related.map((r) => (
               <li key={r.id}>
@@ -209,8 +211,8 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
                   }}
                 >
                   <CardArt recipe={r} />
-                  <span className="card-kicker">{r.type === 'tart' ? 'Tart' : 'Entremet'}</span>
-                  <span className="card-title">{r.title}</span>
+                  <span className="card-kicker">{t(r.type)}</span>
+                  <span className="card-title">{tr(r.title)}</span>
                 </a>
               </li>
             ))}

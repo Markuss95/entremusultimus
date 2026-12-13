@@ -6,10 +6,13 @@ import '@fontsource/cormorant-garamond/600.css'
 import '@fontsource/jost/400.css'
 import '@fontsource/jost/500.css'
 import App from './App.jsx'
+import { LangProvider } from './i18n.jsx'
 import './styles.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <LangProvider>
+      <App />
+    </LangProvider>
   </StrictMode>,
 )

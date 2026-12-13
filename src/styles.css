@@ -396,3 +396,30 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
   .facts div + div { padding-left: 14px; }
   .steps li { padding-left: 36px; }
 }
+
+/* ---------- language switch ---------- */
+
+.site-header nav { align-items: center; }
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+  background: #fff;
+}
+.site-header nav .lang-switch button {
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--muted, #7a6a60);
+}
+.site-header nav .lang-switch button.on { background: var(--ink); color: #fff; }
+@media (max-width: 420px) {
+  .site-header { gap: 10px; }
+  .wordmark { font-size: 1.2rem; }
+  .site-header nav { gap: 12px; }
+  .site-header nav button { letter-spacing: 0.1em; font-size: 0.72rem; }
+  .site-header nav .lang-switch button { padding: 4px 7px; }
+}
