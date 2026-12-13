@@ -5,19 +5,81 @@ import { Journal, ShoppingList, useBakes } from './RecipeExtras.jsx'
 import { baseRingSize, scaleIngredient, scaleStep } from './scale.js'
 
 const MULTIPLIERS = [0.5, 1, 1.5, 2, 3]
-const RINGS = [6, 6.5, 7, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
 const multLabel = { 0.5: '½×', 1: '1×', 1.5: '1½×', 2: '2×', 3: '3×' }
 
+const n = (v) => parseFloat(String(v).replace(',', '.'))
+const area = (p) => (p.shape === 'rect' ? n(p.w) * n(p.l) : Math.PI * (n(p.d) / 2) ** 2)
+const panKey = (p) => (p.shape === 'rect' ? `r${n(p.w)}x${n(p.l)}` : `c${n(p.d)}`)
+
+function PanInput({ label, pan, onChange, t }) {
+  const numField = (key, aria) => (
+    <input
+      type="number"
+      inputMode="decimal"
+      min="1"
+      max="80"
+      step="0.5"
+      value={pan[key]}
+      aria-label={aria}
+      onChange={(e) => onChange({ ...pan, [key]: e.target.value })}
+    />
+  )
+  return (
+    <div className="pan">
+      <span className="pan-label">{label}</span>
+      <div className="shape-toggle" role="group">
+        {[
+          ['round', t('round')],
+          ['rect', t('rect')],
+        ].map(([v, l]) => (
+          <button key={v} className={pan.shape === v ? 'on' : ''} aria-pressed={pan.shape === v} onClick={() => onChange({ ...pan, shape: v })}>
+            {v === 'round' ? '○' : '▭'} {l}
+          </button>
+        ))}
+      </div>
+      <div className="pan-dims">
+        {pan.shape === 'round' ? (
+          <>
+            <span className="small">Ø</span>
+            {numField('d', t('diameter'))}
+            <span className="small">cm</span>
+          </>
+        ) : (
+          <>
+            {numField('w', t('width'))}
+            <span className="small">×</span>
+            {numField('l', t('length'))}
+            <span className="small">cm</span>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
 function Scaler({ recipe, scale, setScale, t }) {
-  const base = baseRingSize(recipe)
-  const [ring, setRing] = useState(() => ({ from: base || 16, to: base || 16 }))
-  useEffect(() => setRing({ from: base || 16, to: base || 16 }), [recipe.id, base])
-  const pickRing = (next) => {
-    setRing(next)
-    setScale(Math.round((next.to / next.from) ** 2 * 100) / 100)
+  const base = baseRingSize(recipe) || 16
+  const start = () => ({ shape: 'round', d: base, w: 20, l: 30 })
+  const [from, setFrom] = useState(start)
+  const [to, setTo] = useState(start)
+  useEffect(() => {
+    setFrom(start())
+    setTo(start())
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [recipe.id, base])
+  const panActive = panKey(from) !== panKey(to)
+  const pick = (f, tt) => {
+    setFrom(f)
+    setTo(tt)
+    const a = area(f)
+    const b = area(tt)
+    if (!(a > 0 && b > 0)) return
+    setScale(panKey(f) === panKey(tt) ? 1 : Math.round((b / a) * 100) / 100)
   }
-  const sizes = [...new Set([...RINGS, ring.from, ring.to])].sort((a, b) => a - b)
-  const ringActive = ring.from !== ring.to
+  const reset = () => {
+    setTo({ ...from })
+    setScale(1)
+  }
   return (
     <div className="scaler">
       <h2 className="mini-title">{t('scaleLabel')}</h2>
@@ -25,9 +87,9 @@ function Scaler({ recipe, scale, setScale, t }) {
         {MULTIPLIERS.map((m) => (
           <button
             key={m}
-            className={'chip' + (!ringActive && scale === m ? ' on' : '')}
+            className={'chip' + (!panActive && scale === m ? ' on' : '')}
             onClick={() => {
-              setRing({ from: ring.from, to: ring.from })
+              setTo({ ...from })
               setScale(m)
             }}
           >
@@ -35,34 +97,16 @@ function Scaler({ recipe, scale, setScale, t }) {
           </button>
         ))}
       </div>
-      <div className="scaler-row ring">
-        <span className="small">{t('byRing')}</span>
-        <select value={ring.from} onChange={(e) => pickRing({ ...ring, from: +e.target.value })} aria-label="from">
-          {sizes.map((s) => (
-            <option key={s} value={s}>
-              {String(s).replace('.', ',')} cm
-            </option>
-          ))}
-        </select>
-        <span aria-hidden="true">→</span>
-        <select value={ring.to} onChange={(e) => pickRing({ ...ring, to: +e.target.value })} aria-label="to">
-          {sizes.map((s) => (
-            <option key={s} value={s}>
-              {String(s).replace('.', ',')} cm
-            </option>
-          ))}
-        </select>
+      <p className="small pan-title">{t('byPan')}</p>
+      <div className="pans">
+        <PanInput label={t('panFrom')} pan={from} onChange={(f) => pick(f, to)} t={t} />
+        <span className="pan-arrow" aria-hidden="true">→</span>
+        <PanInput label={t('panTo')} pan={to} onChange={(tt) => pick(from, tt)} t={t} />
       </div>
       {scale !== 1 && (
         <p className="small scaled-note">
           {t('scaledNote', scale)}{' '}
-          <button
-            className="link"
-            onClick={() => {
-              setRing({ from: ring.from, to: ring.from })
-              setScale(1)
-            }}
-          >
+          <button className="link" onClick={reset}>
             {t('original')}
           </button>
         </p>

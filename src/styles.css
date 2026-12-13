@@ -586,3 +586,14 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .scaler select { font: inherit; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; color: var(--ink); }
 .scaled-note { margin: 12px 0 0; padding: 10px 12px; background: var(--blush); border-radius: 6px; color: var(--ink); }
+.pan-title { margin: 16px 0 8px; }
+.pans { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+.pan { display: flex; flex-direction: column; gap: 6px; }
+.pan-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.pan-arrow { padding-bottom: 8px; color: var(--muted); }
+.shape-toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; background: #fff; align-self: flex-start; }
+.shape-toggle button { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; color: var(--muted); }
+.shape-toggle button.on { background: var(--ink); color: #fff; }
+.pan-dims { display: flex; align-items: center; gap: 6px; }
+.pan-dims input { width: 64px; font: inherit; font-size: 0.95rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; color: var(--ink); }
+@media (max-width: 420px) { .pan-arrow { display: none; } .pans { flex-direction: column; align-items: stretch; } }
