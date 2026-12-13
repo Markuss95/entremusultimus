@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useLang } from './i18n.jsx'
 import { shoppingList } from './shopping.js'
 import { shrinkImage, store } from './store.js'
+import { scaleIngredient } from './scale.js'
 
 const today = () => new Date().toISOString().slice(0, 10)
 
@@ -11,9 +12,12 @@ function formatDate(iso, lang) {
   return d.toLocaleDateString(lang === 'hr' ? 'hr-HR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
-export function ShoppingList({ recipe }) {
+export function ShoppingList({ recipe, scale = 1 }) {
   const { t, tr, lang } = useLang()
-  const items = useMemo(() => shoppingList(recipe, tr, lang), [recipe, tr, lang])
+  const items = useMemo(
+    () => shoppingList(recipe, (s) => scaleIngredient(tr(s), scale, lang), lang),
+    [recipe, tr, lang, scale],
+  )
   const storageKey = 'shop-' + recipe.id
   const [ticked, setTicked] = useState(() => new Set(JSON.parse(localStorage.getItem(storageKey) || '[]')))
 
