@@ -24,16 +24,50 @@ export default function App() {
 
   useEffect(() => {
     document.title = recipe ? `${recipe.title} · Entremus Ultimus` : 'Entremus Ultimus'
-    if (recipe) window.scrollTo(0, 0)
-    else window.scrollTo(0, listScroll)
+    window.scrollTo({ top: recipe ? 0 : listScroll, behavior: 'instant' })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipe])
 
   const open = (id) => {
-    setListScroll(window.scrollY)
+    if (!recipe) setListScroll(window.scrollY)
     window.location.hash = `#/r/${id}`
   }
 
-  if (recipe) return <RecipeView recipe={recipe} />
-  return <RecipeList recipes={recipes} filters={filters} setFilters={setFilters} onOpen={open} />
+  const browse = (type) => {
+    setFilters({ type, tags: [], query: '' })
+    if (recipe) {
+      window.location.hash = '#/'
+      setTimeout(() => document.getElementById('index')?.scrollIntoView(), 0)
+    } else document.getElementById('index')?.scrollIntoView({ behavior: 'smooth' })
+  }
+
+  return (
+    <>
+      <header className="site-header">
+        <a className="wordmark" href="#/" onClick={() => setListScroll(0)}>
+          Entremus <em>Ultimus</em>
+        </a>
+        <nav>
+          <button onClick={() => browse('entremet')}>Entremets</button>
+          <button onClick={() => browse('tart')}>Tarts</button>
+          <button className="hide-sm" onClick={() => browse('all')}>
+            All recipes
+          </button>
+        </nav>
+      </header>
+
+      {recipe ? (
+        <RecipeView recipe={recipe} recipes={recipes} onOpen={open} />
+      ) : (
+        <RecipeList recipes={recipes} filters={filters} setFilters={setFilters} onOpen={open} />
+      )}
+
+      <footer className="site-footer">
+        <span className="wordmark">
+          Entremus <em>Ultimus</em>
+        </span>
+        <span>A home collection of entremets &amp; tarts</span>
+      </footer>
+    </>
+  )
 }

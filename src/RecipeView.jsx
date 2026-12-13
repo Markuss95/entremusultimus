@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import CakeArt, { layerLegend } from './CakeArt.jsx'
 
 const anchor = (i) => `c-${i}`
+const pad = (n) => String(n).padStart(2, '0')
 
 function useWakeLock(on) {
   useEffect(() => {
@@ -25,12 +27,13 @@ function useWakeLock(on) {
   }, [on])
 }
 
-export default function RecipeView({ recipe }) {
+export default function RecipeView({ recipe, recipes, onOpen }) {
   // Ticked ingredients and steps, so she can keep her place while baking.
   const [done, setDone] = useState(() => new Set())
   const [awake, setAwake] = useState(false)
   useWakeLock(awake)
   const canWake = typeof navigator !== 'undefined' && 'wakeLock' in navigator
+  useEffect(() => setDone(new Set()), [recipe.id])
 
   const toggle = (key) =>
     setDone((prev) => {
@@ -39,63 +42,100 @@ export default function RecipeView({ recipe }) {
       return next
     })
 
-  const named = recipe.components.map((c, i) => ({ ...c, i })).filter((c) => c.name)
+  const legend = layerLegend(recipe)
+  const jump = (i) => document.getElementById(anchor(i))?.scrollIntoView({ behavior: 'smooth' })
+  let n = 0
+  const numbered = recipe.components.map((c) => (c.name ? ++n : null))
+
+  const related = recipes
+    .filter((r) => r.id !== recipe.id)
+    .map((r) => ({ r, score: r.tags.filter((t) => recipe.tags.includes(t)).length + (r.type === recipe.type ? 0.5 : 0) }))
+    .filter((x) => x.score >= 1)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4)
+    .map((x) => x.r)
 
   return (
-    <div className="page recipe">
-      <nav className="topbar">
-        <a className="back" href="#/">
-          ← All recipes
-        </a>
-        {canWake && (
-          <label className="wake">
-            <input type="checkbox" checked={awake} onChange={(e) => setAwake(e.target.checked)} />
-            Keep screen on
-          </label>
-        )}
-      </nav>
+    <main className="recipe">
+      <div className="crumbs">
+        <a href="#/">Recipes</a> <span>/</span> {recipe.type === 'tart' ? 'Tarts' : 'Entremets'}
+      </div>
 
-      <header className="recipe-head">
-        <span className={'badge ' + recipe.type}>{recipe.type === 'tart' ? 'Tart' : 'Entremet'}</span>
-        <h1>{recipe.title}</h1>
-        {recipe.servings && <p className="servings">Serves: {recipe.servings}</p>}
-        <div className="card-tags">
-          {recipe.tags.map((t) => (
-            <span key={t}>{t}</span>
-          ))}
+      <section className="recipe-hero">
+        <div className="recipe-art">
+          <CakeArt recipe={recipe} />
+          <span className="art-caption">Cross-section illustration</span>
         </div>
-        {recipe.video && (
-          <p>
-            <a href={recipe.video} target="_blank" rel="noreferrer">
-              Watch the video ↗
-            </a>
-          </p>
-        )}
-      </header>
+        <div className="recipe-intro">
+          <p className="eyebrow">{recipe.type === 'tart' ? 'Tart' : 'Entremet'}</p>
+          <h1>{recipe.title}</h1>
+          <p className="flavour-line">{recipe.tags.join(' · ')}</p>
+          <dl className="facts">
+            {recipe.servings && (
+              <div>
+                <dt>Serves</dt>
+                <dd>{recipe.servings.split('(')[0].trim()}</dd>
+              </div>
+            )}
+            <div>
+              <dt>Elements</dt>
+              <dd>{legend.length}</dd>
+            </div>
+          </dl>
+          {recipe.servings.includes('(') && <p className="small">{recipe.servings}</p>}
 
-      {named.length > 1 && (
-        <nav className="toc" aria-label="Components">
-          {named.map((c) => (
-            <a key={c.i} href={`#${anchor(c.i)}`} onClick={(e) => {
-              e.preventDefault()
-              document.getElementById(anchor(c.i))?.scrollIntoView({ behavior: 'smooth' })
-            }}>
-              {c.name}
-            </a>
-          ))}
-        </nav>
-      )}
+          <h2 className="mini-title">Elements</h2>
+          <ol className="legend">
+            {recipe.components.map((c, i) =>
+              c.name ? (
+                <li key={i}>
+                  <button onClick={() => jump(i)}>
+                    <i style={{ background: legend.find((l) => l.name === c.name)?.colour || '#d9c9b8' }} />
+                    <span className="num">{pad(numbered[i])}</span>
+                    {c.name}
+                  </button>
+                </li>
+              ) : null,
+            )}
+          </ol>
+
+          <div className="tools">
+            {recipe.video && (
+              <a className="btn-outline" href={recipe.video} target="_blank" rel="noreferrer">
+                Watch the video ↗
+              </a>
+            )}
+            {canWake && (
+              <label className="toggle">
+                <input type="checkbox" checked={awake} onChange={(e) => setAwake(e.target.checked)} />
+                <span className="track" />
+                Keep screen on
+              </label>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <p className="hint">Tap an ingredient or step to tick it off as you go.</p>
 
       {recipe.components.map((c, ci) => (
-        <section key={ci} id={anchor(ci)} className="component">
-          <h2>{c.name || 'Notes'}</h2>
-          <div className="component-body">
+        <section key={ci} id={anchor(ci)} className="element">
+          <header className="element-head">
+            <span className="element-num">{c.name ? pad(numbered[ci]) : '—'}</span>
+            <h2>{c.name || 'Before you start'}</h2>
+          </header>
+          <div className={'element-body' + (c.ingredients?.length && c.steps?.length ? ' split' : '')}>
             {c.ingredients?.length > 0 && (
               <div className="ingredients">
                 {c.steps?.length > 0 && <h3>Ingredients</h3>}
                 <ul>
                   {c.ingredients.map((ing, ii) => {
-                    if (ing.startsWith('§')) return <li key={ii} className="subhead">{ing.slice(1)}</li>
+                    if (ing.startsWith('§'))
+                      return (
+                        <li key={ii} className="subhead">
+                          {ing.slice(1)}
+                        </li>
+                      )
                     const key = `${ci}-i-${ii}`
                     return (
                       <li key={ii} className={done.has(key) ? 'done' : ''} onClick={() => toggle(key)}>
@@ -123,21 +163,40 @@ export default function RecipeView({ recipe }) {
             )}
           </div>
           {c.notes?.length > 0 && (
-            <div className="notes">
-              {c.notes.map((n, ni) => (
-                <p key={ni}>{n}</p>
+            <aside className="notes">
+              {c.notes.map((t, i) => (
+                <p key={i}>{t}</p>
               ))}
-            </div>
+            </aside>
           )}
         </section>
       ))}
 
-      <footer className="recipe-foot">
-        <a className="back" href="#/">
-          ← All recipes
-        </a>
-        <span className="hint">Tap an ingredient or step to tick it off.</span>
-      </footer>
-    </div>
+      {related.length > 0 && (
+        <section className="related">
+          <h2 className="section-title">You might also like</h2>
+          <ul className="grid related-grid">
+            {related.map((r) => (
+              <li key={r.id}>
+                <a
+                  className="card"
+                  href={`#/r/${r.id}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    onOpen(r.id)
+                  }}
+                >
+                  <span className="card-art">
+                    <CakeArt recipe={r} />
+                  </span>
+                  <span className="card-kicker">{r.type === 'tart' ? 'Tart' : 'Entremet'}</span>
+                  <span className="card-title">{r.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
   )
 }
