@@ -503,3 +503,44 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
   .element-edit-head { flex-wrap: wrap; }
   .element-name { flex: 1 1 60%; }
 }
+
+/* ---------- account button in header ---------- */
+
+.site-header nav .account-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 12px 5px 8px; border: 1px solid var(--ink); border-radius: 999px;
+  font-size: 0.7rem; letter-spacing: 0.12em;
+}
+.site-header nav .account-btn:hover { background: var(--ink); color: var(--bg); }
+.account-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+.account-btn-wrap { position: relative; }
+.site-header nav .avatar {
+  width: 32px; height: 32px; padding: 0; border-radius: 50%; overflow: hidden;
+  background: var(--accent); color: #fff; font-family: var(--serif); font-size: 1rem; letter-spacing: 0;
+  display: inline-flex; align-items: center; justify-content: center; border: 0;
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.account-menu {
+  position: absolute; right: 0; top: calc(100% + 10px); z-index: 30; width: max-content; max-width: 80vw;
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(43, 35, 32, 0.12); text-transform: none; letter-spacing: 0;
+}
+.account-menu strong { font-weight: 500; font-size: 0.9rem; word-break: break-all; }
+.site-header nav .account-menu .btn-outline { margin-top: 6px; padding: 8px 16px; border: 1px solid var(--ink); }
+.auth-banner { text-align: center; background: var(--blush); color: var(--accent); margin: 0; padding: 10px 16px; font-size: 0.9rem; }
+@media (max-width: 560px) {
+  .site-header nav .account-btn { padding: 5px; }
+}
+@media (max-width: 420px) {
+  .site-header nav { gap: 10px; }
+  .wordmark { font-size: 1.1rem; }
+}
+@media (max-width: 420px) {
+  .site-header { padding-left: 12px; padding-right: 12px; gap: 8px; }
+  .site-header nav { gap: 8px; }
+  .site-header nav button { font-size: 0.64rem; letter-spacing: 0.06em; }
+  .site-header nav .lang-switch button { padding: 4px 6px; font-size: 0.64rem; }
+  .site-header nav .avatar { width: 28px; height: 28px; }
+  .wordmark { font-size: 1.05rem; }
+}

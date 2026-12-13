@@ -19,6 +19,44 @@ function readRoute() {
   return { page: 'list' }
 }
 
+function AccountButton({ user, onSignIn, t }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const close = (e) => !e.target.closest?.('.account-btn-wrap') && setOpen(false)
+    document.addEventListener('click', close)
+    return () => document.removeEventListener('click', close)
+  }, [open])
+  if (!user)
+    return (
+      <button className="account-btn" onClick={onSignIn} aria-label={t('signIn')} title={t('signIn')}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.6" />
+          <path d="M4.8 19.5c1.3-3.4 4-5 7.2-5s5.9 1.6 7.2 5" />
+        </svg>
+        <span className="hide-sm">{t('signInShort')}</span>
+      </button>
+    )
+  const initial = (user.name || user.email || '?')[0].toUpperCase()
+  return (
+    <div className="account-btn-wrap">
+      <button className="avatar" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={user.email}>
+        {user.photo ? <img src={user.photo} alt="" referrerPolicy="no-referrer" /> : initial}
+      </button>
+      {open && (
+        <div className="account-menu">
+          <span className="small">{t('signedInAs')}</span>
+          <strong>{user.email}</strong>
+          {!user.allowed && <p className="form-error">{t('notAllowed')}</p>}
+          <button className="btn-outline" onClick={() => (setOpen(false), store.signOut())}>
+            {t('signOut')}
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function App() {
   const [route, setRoute] = useState(readRoute)
   const [filters, setFilters] = useState({ type: 'all', tags: [], query: '', made: 'any' })
@@ -116,9 +154,15 @@ export default function App() {
             {t('allRecipes')}
           </button>
           <LangSwitch />
+          {storeEnabled && <AccountButton user={user} onSignIn={signIn} t={t} />}
         </nav>
       </header>
 
+      {authError && (
+        <p className="auth-banner" role="alert">
+          {authError}
+        </p>
+      )}
       {page}
 
       <footer className="site-footer">
