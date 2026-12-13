@@ -71,6 +71,22 @@ const firebaseStore = {
       unsub()
     }
   },
+  onWhere(name, field, value, cb, onError) {
+    let unsub = () => {}
+    let stopped = false
+    firebase().then(({ fs, db }) => {
+      if (stopped) return
+      unsub = fs.onSnapshot(
+        fs.query(fs.collection(db, name), fs.where(field, '==', value)),
+        (snap) => cb(snap.docs.map((d) => ({ ...d.data(), id: d.id }))),
+        (err) => onError?.(err),
+      )
+    })
+    return () => {
+      stopped = true
+      unsub()
+    }
+  },
   async put(name, id, data) {
     const { fs, db } = await firebase()
     await fs.setDoc(fs.doc(db, name, id), data)
@@ -112,6 +128,9 @@ const mockStore = {
     listeners.add(fire)
     fire()
     return () => listeners.delete(fire)
+  },
+  onWhere(name, field, value, cb) {
+    return mockStore.onCollection(name, (docs) => cb(docs.filter((d) => d[field] === value)))
   },
   async put(name, id, data) {
     write(name, { ...read(name), [id]: data })

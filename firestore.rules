@@ -2,7 +2,7 @@ rules_version = '2';
 
 // Everyone can read the recipe edits and new recipes, because the site is public.
 // Only Marija's and Marko's verified Google accounts can change them, and only
-// they can read or write the kitchen journal (made marks and notes).
+// they can read or write the kitchen journal (made marks, notes and bake photos).
 service cloud.firestore {
   match /databases/{database}/documents {
     function isEditor() {
@@ -21,6 +21,14 @@ service cloud.firestore {
 
     match /journal/{id} {
       allow read, write: if isEditor();
+    }
+
+    // Photos of her own bakes, one document per photo.
+    match /bakes/{id} {
+      allow read, delete: if isEditor();
+      allow create, update: if isEditor()
+        && request.resource.data.recipeId is string
+        && request.resource.data.image is string;
     }
 
     match /{document=**} {

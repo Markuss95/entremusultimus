@@ -544,3 +544,31 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
   .site-header nav .avatar { width: 28px; height: 28px; }
   .wordmark { font-size: 1.05rem; }
 }
+
+/* ---------- bake photos ---------- */
+
+.bakes { margin: 22px 0 8px; }
+.bakes .mini-title { margin-bottom: 10px; }
+.bake-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.bake { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 0; }
+.bake img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+.bake span { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.bake.add {
+  aspect-ratio: 1; align-items: center; justify-content: center; text-align: center; padding: 10px;
+  border: 1px dashed var(--muted); border-radius: 6px; cursor: pointer; background: var(--paper);
+}
+.bake.add span { color: var(--accent); line-height: 1.5; }
+.bake.add input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.bake.add.busy { opacity: 0.6; cursor: default; }
+.lightbox {
+  position: fixed; inset: 0; z-index: 50; background: rgba(28, 22, 20, 0.85);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.lightbox figure { margin: 0; max-width: min(900px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 110px); object-fit: contain; border-radius: 6px; }
+.lightbox figcaption { display: flex; gap: 18px; align-items: center; color: #fff; font-size: 0.85rem; flex-wrap: wrap; }
+.lightbox figcaption span { margin-right: auto; }
+.lightbox .link { color: #e7a99b; }
+.lightbox .link.danger { color: #ffb4a9; }
+.art-tabs button { white-space: nowrap; }
+@media (max-width: 420px) { .art-tabs button { padding: 6px 11px; letter-spacing: 0.08em; font-size: 0.66rem; } }

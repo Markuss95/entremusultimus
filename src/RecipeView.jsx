@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
-import { Journal, ShoppingList } from './RecipeExtras.jsx'
+import { Journal, ShoppingList, useBakes } from './RecipeExtras.jsx'
 
 const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci' }
 const anchor = (i) => `c-${i}`
@@ -36,6 +36,8 @@ export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) 
   const [awake, setAwake] = useState(false)
   const [view, setView] = useState('whole')
   const { t, tr } = useLang()
+  const bakes = useBakes(recipe.id, canEdit)
+  const myBake = bakes[0]?.image
   useWakeLock(awake)
   const canWake = typeof navigator !== 'undefined' && 'wakeLock' in navigator
   useEffect(() => {
@@ -71,25 +73,28 @@ export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) 
 
       <section className="recipe-hero">
         <div className="recipe-art">
-          {recipe.photo ? (
-            <>
-              <img key={view + recipe.id} src={view === 'cut' && recipe.photoCut ? recipe.photoCut : recipe.photo} alt={tr(recipe.title)} />
-              {recipe.photoCut && (
-                <div className="art-tabs" role="tablist">
-                  <button role="tab" aria-selected={view === 'whole'} className={view === 'whole' ? 'on' : ''} onClick={() => setView('whole')}>
-                    {t('whole')}
-                  </button>
-                  <button role="tab" aria-selected={view === 'cut'} className={view === 'cut' ? 'on' : ''} onClick={() => setView('cut')}>
-                    {t('cut')}
-                  </button>
-                </div>
-              )}
-            </>
+          {view === 'mine' && myBake ? (
+            <img key={'mine' + recipe.id} src={myBake} alt={t('myBake')} />
+          ) : recipe.photo ? (
+            <img key={view + recipe.id} src={view === 'cut' && recipe.photoCut ? recipe.photoCut : recipe.photo} alt={tr(recipe.title)} />
           ) : (
             <>
               <CakeArt recipe={recipe} />
-              <span className="art-caption">{t('illustration')}</span>
+              {!myBake && <span className="art-caption">{t('illustration')}</span>}
             </>
+          )}
+          {(recipe.photoCut || myBake) && (
+            <div className="art-tabs" role="tablist">
+              {[
+                ['whole', recipe.photo ? t('whole') : t('illustration')],
+                ...(recipe.photo && recipe.photoCut ? [['cut', t('cut')]] : []),
+                ...(myBake ? [['mine', t('myBake')]] : []),
+              ].map(([v, label]) => (
+                <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>
+                  {label}
+                </button>
+              ))}
+            </div>
           )}
         </div>
         <div className="recipe-intro">
@@ -208,7 +213,7 @@ export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) 
 
       <ShoppingList recipe={recipe} />
 
-      {canEdit && <Journal recipe={recipe} entry={entry} />}
+      {canEdit && <Journal recipe={recipe} entry={entry} bakes={bakes} />}
 
       {related.length > 0 && (
         <section className="related">

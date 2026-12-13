@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLang } from './i18n.jsx'
 import { shoppingList } from './shopping.js'
-import { store } from './store.js'
+import { shrinkImage, store } from './store.js'
 
 const today = () => new Date().toISOString().slice(0, 10)
 
@@ -57,7 +57,87 @@ export function ShoppingList({ recipe }) {
   )
 }
 
-export function Journal({ recipe, entry }) {
+export function useBakes(recipeId, enabled) {
+  const [bakes, setBakes] = useState([])
+  useEffect(() => {
+    if (!enabled) return setBakes([])
+    return store.onWhere('bakes', 'recipeId', recipeId, (docs) =>
+      setBakes(docs.sort((a, b) => (b.date || '').localeCompare(a.date || ''))),
+    )
+  }, [recipeId, enabled])
+  return bakes
+}
+
+function Bakes({ recipe, bakes }) {
+  const { t, lang } = useLang()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const [open, setOpen] = useState(null)
+
+  const add = async (e) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    setBusy(true)
+    setError('')
+    try {
+      const image = await shrinkImage(file, 1200, 0.8)
+      const id = recipe.id + '-' + Date.now().toString(36)
+      await store.put('bakes', id, { recipeId: recipe.id, image, date: new Date().toISOString() })
+    } catch {
+      setError(t('saveFailed'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const remove = async (b) => {
+    if (!window.confirm(t('confirmDeletePhoto'))) return
+    setOpen(null)
+    try {
+      await store.remove('bakes', b.id)
+    } catch {
+      setError(t('saveFailed'))
+    }
+  }
+
+  return (
+    <div className="bakes">
+      <h3 className="mini-title">{t('bakes')}</h3>
+      <div className="bake-grid">
+        {bakes.map((b) => (
+          <button key={b.id} className="bake" onClick={() => setOpen(b)}>
+            <img src={b.image} alt={formatDate(b.date, lang)} loading="lazy" />
+            <span>{formatDate(b.date, lang)}</span>
+          </button>
+        ))}
+        <label className={'bake add' + (busy ? ' busy' : '')}>
+          <input type="file" accept="image/*" disabled={busy} onChange={add} />
+          <span>{busy ? t('addingBake') : t('addBake')}</span>
+        </label>
+      </div>
+      {error && <p className="form-error">{error}</p>}
+      {open && (
+        <div className="lightbox" role="dialog" onClick={() => setOpen(null)}>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={open.image} alt="" />
+            <figcaption>
+              <span>{formatDate(open.date, lang)}</span>
+              <button className="link danger" onClick={() => remove(open)}>
+                {t('deletePhoto')}
+              </button>
+              <button className="link" onClick={() => setOpen(null)}>
+                {t('close')}
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export function Journal({ recipe, entry, bakes = [] }) {
   const { t, lang } = useLang()
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
@@ -107,6 +187,7 @@ export function Journal({ recipe, entry }) {
           <input type="date" value={data.madeOn || ''} max={today()} onChange={(e) => save({ madeOn: e.target.value || null })} />
         </p>
       )}
+      <Bakes recipe={recipe} bakes={bakes} />
       <div className="note-form">
         <textarea rows={3} value={draft} placeholder={t('notePlaceholder')} onChange={(e) => setDraft(e.target.value)} />
         <button className="btn-solid" disabled={busy || !draft.trim()} onClick={addNote}>
