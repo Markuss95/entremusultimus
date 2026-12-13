@@ -4,6 +4,8 @@ import { useLang } from './i18n.jsx'
 
 const TYPES = ['entremet', 'tart', 'kolac']
 const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci' }
+// Fixed photos for category tiles.
+const CATEGORY_PHOTO = { kolac: '/photos/category-kolac.webp' }
 // Stand-in drawing for a category that has no recipes yet.
 const PLACEHOLDER = {
   id: 'kolac-placeholder',
@@ -147,7 +149,11 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
         {TYPES.map((t) => (
           <button key={t} className="category" onClick={() => goIndex({ type: t })}>
             <span className="category-art">
-              {sample(t)?.photo ? <img src={sample(t).photo} alt="" /> : <CakeArt recipe={sample(t) || PLACEHOLDER} square />}
+              {CATEGORY_PHOTO[t] || sample(t)?.photo ? (
+                <img src={CATEGORY_PHOTO[t] || sample(t).photo} alt="" />
+              ) : (
+                <CakeArt recipe={sample(t) || PLACEHOLDER} square />
+              )}
             </span>
             <span className="category-name">{tx(PLURAL[t])}</span>
             <span className="category-count">{tx('recipes', typeCounts[t])}</span>
