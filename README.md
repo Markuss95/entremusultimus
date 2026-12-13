@@ -62,7 +62,7 @@ This uses Firebase on the free Spark plan:
 - Recipe edits and new recipes are stored in the Firestore collection `recipes` (anyone can read, only she can write).
   Photos are shrunk in the browser and saved inside the recipe document, so no paid Storage bucket is needed.
 - Made marks and notes are stored in `journal`, readable and writable only by her.
-- `firestore.rules` holds the access rules. Only `marijas19498@gmail.com` with a verified Google sign-in can write.
+- `firestore.rules` holds the access rules. Only `marijas19498@gmail.com` and `maarko94@gmail.com` with a verified Google sign-in can write (they share the journal).
   Paste it into Firestore → Rules in the Firebase console whenever it changes.
 - The web config goes in Netlify environment variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`,
   `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID` (or straight into `src/firebase-config.js`).

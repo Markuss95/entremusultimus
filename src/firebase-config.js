@@ -10,5 +10,5 @@ export const firebaseConfig = {
   appId: env.VITE_FIREBASE_APP_ID || '',
 }
 
-// The only account allowed to edit. The real check is in firestore.rules.
-export const EDITOR_EMAIL = 'marijas19498@gmail.com'
+// The accounts allowed to edit. The real check is in firestore.rules.
+export const EDITOR_EMAILS = ['marijas19498@gmail.com', 'maarko94@gmail.com']

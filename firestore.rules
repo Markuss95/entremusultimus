@@ -1,13 +1,13 @@
 rules_version = '2';
 
 // Everyone can read the recipe edits and new recipes, because the site is public.
-// Only Marija's verified Google account can change them, and only she can read
-// or write her kitchen journal (made marks and notes).
+// Only Marija's and Marko's verified Google accounts can change them, and only
+// they can read or write the kitchen journal (made marks and notes).
 service cloud.firestore {
   match /databases/{database}/documents {
     function isEditor() {
       return request.auth != null
-        && request.auth.token.email == 'marijas19498@gmail.com'
+        && request.auth.token.email in ['marijas19498@gmail.com', 'maarko94@gmail.com']
         && request.auth.token.email_verified == true;
     }
 

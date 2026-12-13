@@ -1,12 +1,12 @@
 // Saved data: recipe edits, new recipes and Marija's journal (made + notes).
 // Uses Firebase when it is configured. A local mock (VITE_MOCK_STORE=1) lets the
 // editing screens be tried without a Firebase project.
-import { firebaseConfig, EDITOR_EMAIL } from './firebase-config.js'
+import { firebaseConfig, EDITOR_EMAILS } from './firebase-config.js'
 
 const mock = import.meta.env.VITE_MOCK_STORE === '1'
 export const storeEnabled = mock || Boolean(firebaseConfig.apiKey && firebaseConfig.projectId)
 
-const isEditor = (email) => (email || '').toLowerCase() === EDITOR_EMAIL
+const isEditor = (email) => EDITOR_EMAILS.includes((email || '').toLowerCase())
 
 /* ---------- Firebase ---------- */
 
@@ -42,7 +42,7 @@ const firebaseStore = {
   async signIn() {
     const { auth, a } = await firebase()
     const provider = new auth.GoogleAuthProvider()
-    provider.setCustomParameters({ login_hint: EDITOR_EMAIL, prompt: 'select_account' })
+    provider.setCustomParameters({ prompt: 'select_account' })
     try {
       await auth.signInWithPopup(a, provider)
     } catch (e) {
@@ -100,7 +100,7 @@ const mockStore = {
     return () => listeners.delete(fire)
   },
   async signIn() {
-    localStorage.setItem('mock-user', EDITOR_EMAIL)
+    localStorage.setItem('mock-user', EDITOR_EMAILS[0])
     listeners.forEach((l) => l())
   },
   async signOut() {
