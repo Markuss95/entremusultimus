@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
+import { Journal, ShoppingList } from './RecipeExtras.jsx'
 
 const anchor = (i) => `c-${i}`
 const pad = (n) => String(n).padStart(2, '0')
@@ -28,7 +29,7 @@ function useWakeLock(on) {
   }, [on])
 }
 
-export default function RecipeView({ recipe, recipes, onOpen }) {
+export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) {
   // Ticked ingredients and steps, so she can keep her place while baking.
   const [done, setDone] = useState(() => new Set())
   const [awake, setAwake] = useState(false)
@@ -91,7 +92,10 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
           )}
         </div>
         <div className="recipe-intro">
-          <p className="eyebrow">{t(recipe.type)}</p>
+          <p className="eyebrow">
+            {t(recipe.type)}
+            {entry?.made && <span className="made-inline">✓ {t('made')}</span>}
+          </p>
           <h1>{tr(recipe.title)}</h1>
           <p className="flavour-line">{recipe.tags.map(tr).join(' · ')}</p>
           <dl className="facts">
@@ -106,7 +110,7 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
               <dd>{legend.length}</dd>
             </div>
           </dl>
-          {recipe.servings.includes('(') && <p className="small">{tr(recipe.servings)}</p>}
+          {recipe.servings?.includes('(') && <p className="small">{tr(recipe.servings)}</p>}
 
           <h2 className="mini-title">{t('elementsLabel')}</h2>
           <ol className="legend">
@@ -124,6 +128,11 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
           </ol>
 
           <div className="tools">
+            {canEdit && (
+              <a className="btn-solid" href={`#/edit/${recipe.id}`}>
+                {t('edit')}
+              </a>
+            )}
             {recipe.video && (
               <a className="btn-outline" href={recipe.video} target="_blank" rel="noreferrer">
                 {t('video')}
@@ -195,6 +204,10 @@ export default function RecipeView({ recipe, recipes, onOpen }) {
           )}
         </section>
       ))}
+
+      <ShoppingList recipe={recipe} />
+
+      {canEdit && <Journal recipe={recipe} entry={entry} />}
 
       {related.length > 0 && (
         <section className="related">

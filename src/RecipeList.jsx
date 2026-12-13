@@ -4,8 +4,8 @@ import { useLang } from './i18n.jsx'
 
 const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
-function Filters({ id, filters, set, tagCounts, typeCounts, onReset }) {
-  const { type, tags } = filters
+function Filters({ id, filters, set, tagCounts, typeCounts, onReset, canEdit }) {
+  const { type, tags, made = 'any' } = filters
   const { t: tx, tr } = useLang()
   const toggleTag = (t) => set({ tags: tags.includes(t) ? tags.filter((x) => x !== t) : [...tags, t] })
   return (
@@ -24,6 +24,21 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset }) {
           </label>
         ))}
       </fieldset>
+      {canEdit && (
+        <fieldset>
+          <legend>{tx('journal')}</legend>
+          {[
+            ['any', tx('anyRecipe')],
+            ['made', tx('madeOnes')],
+            ['todo', tx('notYet')],
+          ].map(([v, label]) => (
+            <label key={v} className="check">
+              <input type="radio" name={`made-${id}`} checked={made === v} onChange={() => set({ made: v })} />
+              <span>{label}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       <fieldset>
         <legend>{tx('flavour')}</legend>
         {tagCounts.map(([t, n]) => (
@@ -42,12 +57,13 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset }) {
   )
 }
 
-export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
+export default function RecipeList({ recipes, filters, setFilters, onOpen, canEdit, journal = {} }) {
   const { type, tags, query } = filters
+  const made = canEdit ? filters.made || 'any' : 'any'
   const [sheet, setSheet] = useState(false)
   const { t: tx, tr } = useLang()
   const set = (patch) => setFilters({ ...filters, ...patch })
-  const reset = () => setFilters({ type: 'all', tags: [], query: '' })
+  const reset = () => setFilters({ type: 'all', tags: [], query: '', made: 'any' })
 
   useEffect(() => {
     document.body.style.overflow = sheet ? 'hidden' : ''
@@ -60,7 +76,15 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
     return c
   }, [recipes])
 
-  const byType = useMemo(() => recipes.filter((r) => type === 'all' || r.type === type), [recipes, type])
+  const byType = useMemo(
+    () =>
+      recipes.filter(
+        (r) =>
+          (type === 'all' || r.type === type) &&
+          (made === 'any' || (made === 'made') === Boolean(journal[r.id]?.made)),
+      ),
+    [recipes, type, made, journal],
+  )
 
   // Flavour counts reflect the type and the flavours already picked.
   const tagCounts = useMemo(() => {
@@ -91,10 +115,10 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
 
   const sample = (t) => recipes.find((r) => r.type === t && r.tags.length > 1) || recipes.find((r) => r.type === t)
   const goIndex = (patch) => {
-    setFilters({ type: 'all', tags: [], query: '', ...patch })
+    setFilters({ type: 'all', tags: [], query: '', made: 'any', ...patch })
     document.getElementById('index')?.scrollIntoView({ behavior: 'smooth' })
   }
-  const activeCount = (type !== 'all' ? 1 : 0) + tags.length
+  const activeCount = (type !== 'all' ? 1 : 0) + (made !== 'any' ? 1 : 0) + tags.length
 
   return (
     <main>
@@ -135,7 +159,14 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
 
       <section id="index" className="index">
         <div className="index-head">
-          <h2 className="section-title">{tx('index')}</h2>
+          <div className="index-title">
+            <h2 className="section-title">{tx('index')}</h2>
+            {canEdit && (
+              <a className="btn-solid small-btn" href="#/new">
+                {tx('newRecipe')}
+              </a>
+            )}
+          </div>
           <div className="search-row">
             <input
               className="search"
@@ -153,7 +184,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
 
         <div className="index-body">
           <aside className="sidebar">
-            <Filters id="side" filters={filters} set={set} tagCounts={tagCounts} typeCounts={typeCounts} onReset={reset} />
+            <Filters id="side" filters={filters} set={set} tagCounts={tagCounts} typeCounts={typeCounts} onReset={reset} canEdit={canEdit} />
           </aside>
 
           <div>
@@ -163,6 +194,11 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
                 {type !== 'all' && (
                   <button className="pill" onClick={() => set({ type: 'all' })}>
                     {type === 'tart' ? tx('tarts') : tx('entremets')} ×
+                  </button>
+                )}
+                {made !== 'any' && (
+                  <button className="pill" onClick={() => set({ made: 'any' })}>
+                    {made === 'made' ? tx('madeOnes') : tx('notYet')} ×
                   </button>
                 )}
                 {tags.map((t) => (
@@ -185,6 +221,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
                     }}
                   >
                     <CardArt recipe={r} />
+                    {journal[r.id]?.made && <span className="made-badge">✓ {tx('made')}</span>}
                     <span className="card-kicker">
                       {tx(r.type)} · {tx('elements', r.components.length)}
                     </span>
@@ -215,7 +252,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen }) {
               {tx('done')}
             </button>
           </div>
-          <Filters id="sheet" filters={filters} set={set} tagCounts={tagCounts} typeCounts={typeCounts} onReset={reset} />
+          <Filters id="sheet" filters={filters} set={set} tagCounts={tagCounts} typeCounts={typeCounts} onReset={reset} canEdit={canEdit} />
           <button className="btn-solid" onClick={() => setSheet(false)}>
             {tx('show', results.length)}
           </button>

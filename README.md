@@ -50,3 +50,21 @@ The app is in English by default, with a Croatian switch (EN | HR) in the header
 Interface text lives in `src/i18n.jsx`. Recipe text is translated through `src/data/recipes.hr.json`, which maps each
 English string in `recipes.json` to its Croatian version and is loaded only when Croatian is picked. If you add or
 edit a recipe, add the new English strings and their translations there too; anything missing falls back to English.
+
+## Editing, notes and the shopping list
+
+Every recipe page ends with a shopping list built from all its elements (same ingredients in g/ml are added up).
+Ticks are kept on the device.
+
+Marija can sign in with Google (link in the footer) to add and edit recipes, mark recipes as made and keep notes.
+This uses Firebase on the free Spark plan:
+
+- Recipe edits and new recipes are stored in the Firestore collection `recipes` (anyone can read, only she can write).
+  Photos are shrunk in the browser and saved inside the recipe document, so no paid Storage bucket is needed.
+- Made marks and notes are stored in `journal`, readable and writable only by her.
+- `firestore.rules` holds the access rules. Only `marijas19498@gmail.com` with a verified Google sign-in can write.
+  Paste it into Firestore → Rules in the Firebase console whenever it changes.
+- The web config goes in Netlify environment variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`,
+  `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID` (or straight into `src/firebase-config.js`).
+  Until they are set, the sign-in link stays hidden and the site works as before.
+- To try the editing screens locally without Firebase: `VITE_MOCK_STORE=1 npm run dev` (saves to localStorage).

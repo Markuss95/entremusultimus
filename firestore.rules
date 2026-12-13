@@ -1,0 +1,30 @@
+rules_version = '2';
+
+// Everyone can read the recipe edits and new recipes, because the site is public.
+// Only Marija's verified Google account can change them, and only she can read
+// or write her kitchen journal (made marks and notes).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isEditor() {
+      return request.auth != null
+        && request.auth.token.email == 'marijas19498@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /recipes/{id} {
+      allow read: if true;
+      allow delete: if isEditor();
+      allow create, update: if isEditor()
+        && request.resource.data.title is string
+        && request.resource.data.type in ['entremet', 'tart'];
+    }
+
+    match /journal/{id} {
+      allow read, write: if isEditor();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
