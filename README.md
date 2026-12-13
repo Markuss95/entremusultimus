@@ -64,7 +64,6 @@ This uses Firebase on the free Spark plan:
 - Made marks and notes are stored in `journal`, readable and writable only by her.
 - `firestore.rules` holds the access rules. Only `marijas19498@gmail.com` and `maarko94@gmail.com` with a verified Google sign-in can write (they share the journal).
   Paste it into Firestore → Rules in the Firebase console whenever it changes.
-- The web config goes in Netlify environment variables `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`,
-  `VITE_FIREBASE_PROJECT_ID` and `VITE_FIREBASE_APP_ID` (or straight into `src/firebase-config.js`).
-  Until they are set, the sign-in link stays hidden and the site works as before.
+- The web config (project `entremusultimus`) is in `src/firebase-config.js`; it is public by design.
+  Netlify environment variables `VITE_FIREBASE_*` can override it.
 - To try the editing screens locally without Firebase: `VITE_MOCK_STORE=1 npm run dev` (saves to localStorage).

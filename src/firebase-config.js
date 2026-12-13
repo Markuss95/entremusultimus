@@ -1,13 +1,13 @@
 // Firebase web config. These values are public by design (they identify the
 // project, they are not secrets); access is controlled by firestore.rules.
-// Fill them in here, or set the VITE_FIREBASE_* variables in Netlify.
+// VITE_FIREBASE_* variables in Netlify override these if set.
 const env = import.meta.env
 
 export const firebaseConfig = {
-  apiKey: env.VITE_FIREBASE_API_KEY || '',
-  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || '',
-  projectId: env.VITE_FIREBASE_PROJECT_ID || '',
-  appId: env.VITE_FIREBASE_APP_ID || '',
+  apiKey: env.VITE_FIREBASE_API_KEY || 'AIzaSyBJDchleqpp3XTQXd37OadVx5DcdfKIhMg',
+  authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || 'entremusultimus.firebaseapp.com',
+  projectId: env.VITE_FIREBASE_PROJECT_ID || 'entremusultimus',
+  appId: env.VITE_FIREBASE_APP_ID || '1:397655417780:web:336137334b04f5dd9588e1',
 }
 
 // The accounts allowed to edit. The real check is in firestore.rules.
