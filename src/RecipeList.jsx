@@ -5,7 +5,7 @@ import { useLang } from './i18n.jsx'
 const TYPES = ['entremet', 'tart', 'kolac', 'keks']
 const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci', keks: 'keksi' }
 // Fixed photos for category tiles.
-const CATEGORY_PHOTO = { kolac: '/photos/category-kolac.webp' }
+const CATEGORY_PHOTO = { kolac: '/photos/category-kolac.webp', keks: '/photos/category-keks.webp' }
 // Stand-in drawing for a category that has no recipes yet.
 const PLACEHOLDERS = {
   kolac: {
