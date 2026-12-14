@@ -5,7 +5,7 @@
 const FRACTIONS = { '½': 0.5, '¼': 0.25, '¾': 0.75, '⅓': 1 / 3, '⅔': 2 / 3 }
 const num = (s) => parseFloat(String(s).replace(',', '.'))
 
-function parseAmount(s) {
+export function parseAmount(s) {
   s = s.trim()
   let m = s.match(/^(\d+)\s*([½¼¾⅓⅔])$/)
   if (m) return +m[1] + FRACTIONS[m[2]]
@@ -46,7 +46,12 @@ export function scaleIngredient(line, f, lang) {
   const value = m[2] ? num(m[2]) : parseAmount(m[1])
   let lead = formatAmount(value * f, lang, unit)
   if (m[3]) lead += '-' + formatAmount(num(m[3]) * f, lang, unit)
-  return lead + scaleWeighed(after, f, lang)
+  // "150 g and 2 tbsp sugar": scale the second amount too.
+  const rest = after.replace(
+    /^(\s*(?:g|ml|kg|l)?\s*(?:and|plus|\+|i)\s+)(\d+\s+\d+\/\d+|\d+\/\d+|\d+(?:[.,]\d+)?)(?=\s*(?:tbsp|tsp|tablespoons?|teaspoons?|cups?|žlic|žličic))/i,
+    (all, pre, n) => pre + formatAmount(parseAmount(n) * f, lang),
+  )
+  return lead + scaleWeighed(rest, f, lang)
 }
 
 // A method step: only g/ml amounts are scaled.
