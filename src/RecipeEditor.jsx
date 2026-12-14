@@ -148,6 +148,7 @@ export default function RecipeEditor({ recipe, recipes, isBase }) {
               <option value="entremet">{t('entremet')}</option>
               <option value="tart">{t('tart')}</option>
               <option value="kolac">{t('kolac')}</option>
+              <option value="keks">{t('keks')}</option>
             </select>
           </label>
           <label className="field">

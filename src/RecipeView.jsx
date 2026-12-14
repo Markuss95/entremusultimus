@@ -122,7 +122,7 @@ function scaleServings(text, f) {
   return text.replace(/^(\d+)/, (n) => String(Math.max(1, Math.round(n * f))))
 }
 
-const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci' }
+const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci', keks: 'keksi' }
 const anchor = (i) => `c-${i}`
 const pad = (n) => String(n).padStart(2, '0')
 

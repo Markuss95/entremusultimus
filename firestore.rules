@@ -16,7 +16,7 @@ service cloud.firestore {
       allow delete: if isEditor();
       allow create, update: if isEditor()
         && request.resource.data.title is string
-        && request.resource.data.type in ['entremet', 'tart', 'kolac'];
+        && request.resource.data.type in ['entremet', 'tart', 'kolac', 'keks'];
     }
 
     match /journal/{id} {

@@ -110,7 +110,7 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px)
 
 .categories {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(12px, 3vw, 28px);
   max-width: 960px;
   margin: 0 auto;
@@ -603,3 +603,7 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
 .dim-label { font-size: 0.7rem; color: var(--muted); }
 .pan-dims input { width: 76px; text-align: center; -moz-appearance: textfield; appearance: textfield; }
 .pan-dims input::-webkit-outer-spin-button, .pan-dims input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+@media (max-width: 640px) {
+  .categories { grid-template-columns: repeat(2, 1fr); }
+}

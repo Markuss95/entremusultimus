@@ -2,18 +2,29 @@ import { useEffect, useMemo, useState } from 'react'
 import CakeArt, { flavourColour, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
 
-const TYPES = ['entremet', 'tart', 'kolac']
-const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci' }
+const TYPES = ['entremet', 'tart', 'kolac', 'keks']
+const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci', keks: 'keksi' }
 // Fixed photos for category tiles.
 const CATEGORY_PHOTO = { kolac: '/photos/category-kolac.webp' }
 // Stand-in drawing for a category that has no recipes yet.
-const PLACEHOLDER = {
-  id: 'kolac-placeholder',
-  title: 'Cake',
-  type: 'kolac',
-  tags: ['Chocolate', 'Vanilla'],
-  components: [{ name: 'Sponge' }, { name: 'Cream' }, { name: 'Sponge' }, { name: 'Chocolate glaze' }],
+const PLACEHOLDERS = {
+  kolac: {
+    id: 'kolac-placeholder',
+    title: 'Cake',
+    type: 'kolac',
+    tags: ['Chocolate', 'Vanilla'],
+    components: [{ name: 'Sponge' }, { name: 'Cream' }, { name: 'Sponge' }, { name: 'Chocolate glaze' }],
+  },
+  // Drawn as a flat tart-like disc, which reads closer to a biscuit.
+  keks: {
+    id: 'keks-placeholder',
+    title: 'Biscuit',
+    type: 'tart',
+    tags: ['Butter', 'Chocolate'],
+    components: [{ name: 'Shortbread' }, { name: 'Chocolate' }],
+  },
 }
+const PLACEHOLDER = PLACEHOLDERS.kolac
 const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 
 function Filters({ id, filters, set, tagCounts, typeCounts, onReset, canEdit }) {
@@ -29,6 +40,7 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset, canEdit }) 
           ['entremet', tx('entremets')],
           ['tart', tx('tarts')],
           ['kolac', tx('kolaci')],
+          ['keks', tx('keksi')],
         ].map(([v, label]) => (
           <label key={v} className="check">
             <input type="radio" name={`type-${id}`} checked={type === v} onChange={() => set({ type: v })} />
@@ -84,7 +96,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
   }, [sheet])
 
   const typeCounts = useMemo(() => {
-    const c = { all: recipes.length, entremet: 0, tart: 0, kolac: 0 }
+    const c = { all: recipes.length, entremet: 0, tart: 0, kolac: 0, keks: 0 }
     for (const r of recipes) c[r.type] = (c[r.type] || 0) + 1
     return c
   }, [recipes])
@@ -152,7 +164,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
               {CATEGORY_PHOTO[t] || sample(t)?.photo ? (
                 <img src={CATEGORY_PHOTO[t] || sample(t).photo} alt="" />
               ) : (
-                <CakeArt recipe={sample(t) || PLACEHOLDER} square />
+                <CakeArt recipe={sample(t) || PLACEHOLDERS[t] || PLACEHOLDER} square />
               )}
             </span>
             <span className="category-name">{tx(PLURAL[t])}</span>

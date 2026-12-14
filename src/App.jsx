@@ -153,6 +153,9 @@ export default function App() {
           <button className="hide-sm" onClick={() => browse('kolac')}>
             {t('kolaci')}
           </button>
+          <button className="hide-sm" onClick={() => browse('keks')}>
+            {t('keksi')}
+          </button>
           <button className="hide-sm" onClick={() => browse('all')}>
             {t('allRecipes')}
           </button>
