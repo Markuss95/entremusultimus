@@ -85,11 +85,21 @@ function Bakes({ recipe, bakes }) {
     setBusy(true)
     setError('')
     try {
-      const image = await shrinkImage(file, 1200, 0.8)
+      let image
+      try {
+        image = await shrinkImage(file, 1200, 0.8)
+        // Firestore documents are limited to 1 MiB, so shrink further if needed.
+        if (image.length > 900000) image = await shrinkImage(file, 900, 0.7)
+        if (image.length > 900000) image = await shrinkImage(file, 700, 0.6)
+      } catch {
+        setError(t('photoUnreadable'))
+        return
+      }
       const id = recipe.id + '-' + Date.now().toString(36)
       await store.put('bakes', id, { recipeId: recipe.id, image, date: new Date().toISOString() })
-    } catch {
-      setError(t('saveFailed'))
+    } catch (err) {
+      console.error('Bake photo save failed', err)
+      setError(err?.code === 'permission-denied' ? t('bakesDenied') : t('saveFailed'))
     } finally {
       setBusy(false)
     }
