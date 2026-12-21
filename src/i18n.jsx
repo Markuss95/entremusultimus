@@ -152,6 +152,7 @@ const UI = {
     listsPrivate: 'Only you can see your lists.',
     listsSignIn: 'Sign in with Google to keep your own lists of favourite recipes.',
     listFailed: 'Could not save the list. Check your connection and try again.',
+    listsDenied: 'The database refused the list. The latest Firestore rules (with favourite lists) need to be published in the Firebase console.',
   },
   hr: {
     entremets: 'Entremeti',
@@ -296,6 +297,7 @@ const UI = {
     listsPrivate: 'Vaše popise vidite samo vi.',
     listsSignIn: 'Prijavite se Google računom kako biste vodili vlastite popise omiljenih recepata.',
     listFailed: 'Popis nije spremljen. Provjerite vezu i pokušajte ponovno.',
+    listsDenied: 'Baza je odbila popis. U Firebase konzoli treba objaviti najnovija Firestore pravila (s popisima omiljenih).',
   },
 }
 

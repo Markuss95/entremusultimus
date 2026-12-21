@@ -74,7 +74,7 @@ export function SaveToList({ recipe, user, lists, onSignIn }) {
     return () => document.removeEventListener('click', close)
   }, [open])
 
-  const fail = () => setErr(t('listFailed'))
+  const fail = (e) => setErr(t(e?.code === 'permission-denied' ? 'listsDenied' : 'listFailed'))
   const click = async () => {
     setErr('')
     if (!user) return onSignIn()
@@ -83,8 +83,8 @@ export function SaveToList({ recipe, user, lists, onSignIn }) {
       setOpen(true)
       try {
         await act.create(t('defaultList'), [recipe.id])
-      } catch {
-        fail()
+      } catch (e) {
+        fail(e)
       }
       return
     }
@@ -100,8 +100,8 @@ export function SaveToList({ recipe, user, lists, onSignIn }) {
     try {
       await act.create(name, [recipe.id])
       setName('')
-    } catch {
-      fail()
+    } catch (e) {
+      fail(e)
     }
   }
 
@@ -147,7 +147,7 @@ export function ListsPage({ user, lists, listsError, recipes, listId, onOpen, on
   const current = lists.find((l) => l.id === listId) || lists[0]
   const byId = useMemo(() => new Map(recipes.map((r) => [r.id, r])), [recipes])
   const items = (current?.recipeIds || []).map((id) => byId.get(id)).filter(Boolean)
-  const fail = () => setErr(t('listFailed'))
+  const fail = (e) => setErr(t(e?.code === 'permission-denied' ? 'listsDenied' : 'listFailed'))
 
   useEffect(() => setRenaming(null), [current?.id])
 
@@ -170,8 +170,8 @@ export function ListsPage({ user, lists, listsError, recipes, listId, onOpen, on
       const id = await act.create(name)
       setName('')
       window.location.hash = `#/lists/${id}`
-    } catch {
-      fail()
+    } catch (e) {
+      fail(e)
     }
   }
   const rename = async (e) => {
@@ -181,8 +181,8 @@ export function ListsPage({ user, lists, listsError, recipes, listId, onOpen, on
     try {
       await act.save(current, { name: renaming.trim() })
       setRenaming(null)
-    } catch {
-      fail()
+    } catch (e) {
+      fail(e)
     }
   }
   const del = async () => {
@@ -191,8 +191,8 @@ export function ListsPage({ user, lists, listsError, recipes, listId, onOpen, on
     try {
       await act.remove(current)
       window.location.hash = '#/lists'
-    } catch {
-      fail()
+    } catch (e) {
+      fail(e)
     }
   }
   const take = (id) => act.save(current, { recipeIds: current.recipeIds.filter((x) => x !== id) }).catch(fail)
@@ -218,7 +218,7 @@ export function ListsPage({ user, lists, listsError, recipes, listId, onOpen, on
           </button>
         </form>
       </div>
-      {(err || listsError) && <p className="form-error">{err || t('listFailed')}</p>}
+      {(err || listsError) && <p className="form-error">{err || t(listsError === 'permission-denied' ? 'listsDenied' : 'listFailed')}</p>}
 
       {!current ? (
         <div className="empty">
