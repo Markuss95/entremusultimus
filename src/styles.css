@@ -637,8 +637,9 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
   position: absolute; top: 10px; right: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 50%;
   background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center;
 }
-.site-header nav .lists-link { display: inline-flex; align-items: center; padding: 4px; text-decoration: none; }
-.site-header nav .lists-link .heart { width: 20px; height: 20px; }
+.site-header nav .lists-link { display: inline-flex; align-items: center; gap: 6px; padding: 4px; text-decoration: none; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.site-header nav .lists-link .heart { width: 16px; height: 16px; }
+@media (max-width: 560px) { .site-header nav .lists-link .heart { width: 20px; height: 20px; } }
 .lists-page { padding-bottom: 60px; }
 .lists-page h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 18px 0 2px; }
 .list-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 30px; }

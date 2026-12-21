@@ -287,8 +287,9 @@ export function ListsPage({ user, lists, listsError, recipes, listId, onOpen, on
 
 export function HeaderListsLink({ t }) {
   return (
-    <a className="lists-link" href="#/lists" aria-label={t('myLists')} title={t('myLists')}>
+    <a className="lists-link" href="#/lists" aria-label={t('lists')} title={t('myLists')}>
       <Heart />
+      <span className="hide-sm">{t('lists')}</span>
     </a>
   )
 }

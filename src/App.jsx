@@ -170,7 +170,7 @@ export default function App() {
             {t('allRecipes')}
           </button>
           <LangSwitch />
-          {storeEnabled && user && <HeaderListsLink t={t} />}
+          {storeEnabled && <HeaderListsLink t={t} />}
           {storeEnabled && <AccountButton user={user} onSignIn={signIn} t={t} />}
         </nav>
       </header>
