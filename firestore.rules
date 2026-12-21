@@ -3,6 +3,7 @@ rules_version = '2';
 // Everyone can read the recipe edits and new recipes, because the site is public.
 // Only Marija's and Marko's verified Google accounts can change them, and only
 // they can read or write the kitchen journal (made marks, notes and bake photos).
+// Anyone signed in with Google can keep private favourite lists.
 service cloud.firestore {
   match /databases/{database}/documents {
     function isEditor() {
@@ -29,6 +30,18 @@ service cloud.firestore {
       allow create, update: if isEditor()
         && request.resource.data.recipeId is string
         && request.resource.data.image is string;
+    }
+
+    // Every signed-in Google account keeps its own favourite lists, which only
+    // that account can read or change.
+    match /users/{uid}/lists/{listId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.recipeIds is list
+        && request.resource.data.recipeIds.size() <= 500;
     }
 
     match /{document=**} {

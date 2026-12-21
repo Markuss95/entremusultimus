@@ -1,4 +1,5 @@
-// Saved data: recipe edits, new recipes and Marija's journal (made + notes).
+// Saved data: recipe edits, new recipes, Marija's journal (made + notes) and
+// every signed-in user's own favourite lists (users/<uid>/lists).
 // Uses Firebase when it is configured. A local mock (VITE_MOCK_STORE=1) lets the
 // editing screens be tried without a Firebase project.
 import { firebaseConfig, EDITOR_EMAILS } from './firebase-config.js'
@@ -31,7 +32,7 @@ const firebaseStore = {
       if (stopped) return
       auth.getRedirectResult(a).catch(() => {})
       unsub = auth.onAuthStateChanged(a, (u) =>
-        cb(u ? { email: u.email, name: u.displayName, photo: u.photoURL, allowed: isEditor(u.email) && u.emailVerified } : null),
+        cb(u ? { uid: u.uid, email: u.email, name: u.displayName, photo: u.photoURL, allowed: isEditor(u.email) && u.emailVerified } : null),
       )
     })
     return () => {
@@ -109,14 +110,14 @@ const mockStore = {
   onAuth(cb) {
     const fire = () => {
       const email = localStorage.getItem('mock-user')
-      cb(email ? { email, name: 'Marija', photo: null, allowed: isEditor(email) } : null)
+      cb(email ? { uid: email, email, name: email.split('@')[0], photo: null, allowed: isEditor(email) } : null)
     }
     listeners.add(fire)
     fire()
     return () => listeners.delete(fire)
   },
   async signIn() {
-    localStorage.setItem('mock-user', EDITOR_EMAILS[0])
+    localStorage.setItem('mock-user', localStorage.getItem('mock-signin-as') || EDITOR_EMAILS[0])
     listeners.forEach((l) => l())
   },
   async signOut() {

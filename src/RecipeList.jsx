@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import CakeArt, { flavourColour, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
+import { HeartBadge } from './Favorites.jsx'
 
 const TYPES = ['entremet', 'tart', 'kolac', 'keks']
 const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci', keks: 'keksi' }
@@ -82,7 +83,7 @@ function Filters({ id, filters, set, tagCounts, typeCounts, onReset, canEdit }) 
   )
 }
 
-export default function RecipeList({ recipes, filters, setFilters, onOpen, canEdit, journal = {} }) {
+export default function RecipeList({ recipes, filters, setFilters, onOpen, canEdit, journal = {}, favIds }) {
   const { type, tags, query } = filters
   const made = canEdit ? filters.made || 'any' : 'any'
   const [sheet, setSheet] = useState(false)
@@ -251,6 +252,7 @@ export default function RecipeList({ recipes, filters, setFilters, onOpen, canEd
                   >
                     <CardArt recipe={r} />
                     {journal[r.id]?.made && <span className="made-badge">✓ {tx('made')}</span>}
+                    {favIds?.has(r.id) && <HeartBadge />}
                     <span className="card-kicker">
                       {tx(r.type)} · {tx('elements', r.components.length)}
                     </span>

@@ -607,3 +607,45 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
 @media (max-width: 640px) {
   .categories { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- favourite lists ---------- */
+
+.heart { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; flex: none; }
+.heart.filled { fill: var(--accent); stroke: var(--accent); }
+.fav-wrap { position: relative; }
+.tools .fav-btn { width: auto; display: inline-flex; align-items: center; gap: 8px; }
+.tools .fav-btn.on { border-color: var(--accent); color: var(--accent); }
+.tools .fav-btn:hover .heart.filled { fill: currentColor; stroke: currentColor; }
+.fav-menu {
+  position: absolute; left: 0; top: calc(100% + 8px); z-index: 15; width: 270px; max-width: 86vw;
+  display: flex; flex-direction: column; gap: 4px; align-items: stretch;
+  background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(43, 35, 32, 0.12);
+}
+.fav-menu .check { padding: 4px 0; }
+.fav-menu > .link { align-self: flex-start; margin-top: 6px; font-size: 0.85rem; }
+.fav-new { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.fav-new input {
+  flex: 1; min-width: 0; font: inherit; font-size: 0.95rem; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: #fff;
+}
+.fav-new input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+.fav-new .link:disabled { opacity: 0.35; }
+.fav-new.inline { margin-top: 0; flex-wrap: wrap; }
+.fav-new.inline input { flex: 1 1 180px; }
+.fav-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 1; width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92); display: flex; align-items: center; justify-content: center;
+}
+.site-header nav .lists-link { display: inline-flex; align-items: center; padding: 4px; text-decoration: none; }
+.site-header nav .lists-link .heart { width: 20px; height: 20px; }
+.lists-page { padding-bottom: 60px; }
+.lists-page h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 18px 0 2px; }
+.list-tabs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 22px 0 30px; }
+.list-tabs .chip { text-decoration: none; display: inline-flex; gap: 8px; align-items: baseline; }
+.list-tabs .chip em { font-style: normal; font-size: 0.75rem; opacity: 0.65; }
+.list-tabs .fav-new { flex: 1 1 280px; max-width: 420px; }
+.list-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 22px; }
+.list-head .section-title { margin: 0; }
+.list-head .fav-new { flex: 1 1 100%; max-width: 520px; }
+.remove-from-list { margin-top: 8px; font-size: 0.8rem; color: var(--muted); }

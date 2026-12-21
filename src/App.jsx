@@ -5,6 +5,7 @@ import RecipeView from './RecipeView.jsx'
 import RecipeEditor from './RecipeEditor.jsx'
 import { LangSwitch, useLang } from './i18n.jsx'
 import { store, storeEnabled } from './store.js'
+import { HeaderListsLink, ListsPage, useLists } from './Favorites.jsx'
 
 const baseIds = new Set(baseRecipes.map((r) => r.id))
 
@@ -16,6 +17,8 @@ function readRoute() {
   m = h.match(/^#\/edit\/([\w-]+)/)
   if (m) return { page: 'edit', id: m[1] }
   if (h.startsWith('#/new')) return { page: 'new' }
+  m = h.match(/^#\/lists(?:\/([\w-]+))?/)
+  if (m) return { page: 'lists', id: m[1] }
   return { page: 'list' }
 }
 
@@ -47,7 +50,10 @@ function AccountButton({ user, onSignIn, t }) {
         <div className="account-menu">
           <span className="small">{t('signedInAs')}</span>
           <strong>{user.email}</strong>
-          {!user.allowed && <p className="form-error">{t('notAllowed')}</p>}
+          {!user.allowed && <p className="small">{t('notAllowed')}</p>}
+          <a className="link" href="#/lists" onClick={() => setOpen(false)}>
+            {t('myLists')}
+          </a>
           <button className="btn-outline" onClick={() => (setOpen(false), store.signOut())}>
             {t('signOut')}
           </button>
@@ -67,6 +73,8 @@ export default function App() {
   const [journal, setJournal] = useState({})
   const { t, tr } = useLang()
   const canEdit = Boolean(user?.allowed)
+  const { lists, error: listsError } = useLists(user)
+  const favIds = useMemo(() => new Set(lists.flatMap((l) => l.recipeIds || [])), [lists])
 
   useEffect(() => {
     const onHash = () => setRoute(readRoute())
@@ -131,13 +139,15 @@ export default function App() {
   }
 
   let page
-  if ((route.page === 'edit' || route.page === 'new') && canEdit && (route.page === 'new' || recipe)) {
+  if (route.page === 'lists') {
+    page = <ListsPage user={user} lists={lists} listsError={listsError} recipes={recipes} listId={route.id} onOpen={open} onSignIn={signIn} />
+  } else if ((route.page === 'edit' || route.page === 'new') && canEdit && (route.page === 'new' || recipe)) {
     page = <RecipeEditor key={pageKey} recipe={route.page === 'edit' ? recipe : null} recipes={recipes} isBase={recipe ? baseIds.has(recipe.id) : false} />
   } else if (recipe) {
-    page = <RecipeView recipe={recipe} recipes={recipes} onOpen={open} canEdit={canEdit} entry={journal[recipe.id]} />
+    page = <RecipeView recipe={recipe} recipes={recipes} onOpen={open} canEdit={canEdit} entry={journal[recipe.id]} user={user} lists={lists} onSignIn={signIn} />
   } else {
     page = (
-      <RecipeList recipes={recipes} filters={filters} setFilters={setFilters} onOpen={open} canEdit={canEdit} journal={journal} />
+      <RecipeList recipes={recipes} filters={filters} setFilters={setFilters} onOpen={open} canEdit={canEdit} journal={journal} favIds={favIds} />
     )
   }
 
@@ -160,6 +170,7 @@ export default function App() {
             {t('allRecipes')}
           </button>
           <LangSwitch />
+          {storeEnabled && user && <HeaderListsLink t={t} />}
           {storeEnabled && <AccountButton user={user} onSignIn={signIn} t={t} />}
         </nav>
       </header>
@@ -180,7 +191,6 @@ export default function App() {
           <div className="account">
             {user ? (
               <>
-                {!user.allowed && <p className="account-warn">{t('notAllowed')}</p>}
                 <span>
                   {t('signedInAs')} {user.email}
                 </span>

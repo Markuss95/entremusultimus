@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
 import { Journal, ShoppingList, useBakes } from './RecipeExtras.jsx'
+import { SaveToList } from './Favorites.jsx'
+import { storeEnabled } from './store.js'
 import { baseRingSize, scaleIngredient, scaleStep } from './scale.js'
 
 const MULTIPLIERS = [0.5, 1, 1.5, 2, 3]
@@ -149,7 +151,7 @@ function useWakeLock(on) {
   }, [on])
 }
 
-export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) {
+export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry, user, lists = [], onSignIn }) {
   // Ticked ingredients and steps, so she can keep her place while baking.
   const [done, setDone] = useState(() => new Set())
   const [awake, setAwake] = useState(false)
@@ -257,6 +259,7 @@ export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry }) 
           <Scaler recipe={recipe} scale={scale} setScale={setScale} t={t} />
 
           <div className="tools">
+            {storeEnabled && <SaveToList recipe={recipe} user={user} lists={lists} onSignIn={onSignIn} />}
             {canEdit && (
               <a className="btn-solid" href={`#/edit/${recipe.id}`}>
                 {t('edit')}
