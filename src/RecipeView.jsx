@@ -4,7 +4,7 @@ import { useLang } from './i18n.jsx'
 import { Journal, ShoppingList, useBakes } from './RecipeExtras.jsx'
 import { SaveToList } from './Favorites.jsx'
 import { storeEnabled } from './store.js'
-import { baseRingSize, formatAmount, scaleIngredient, scaleStep } from './scale.js'
+import { basePan, formatAmount, scaleIngredient, scaleStep } from './scale.js'
 import { shoppingList } from './shopping.js'
 
 const MULTIPLIERS = [0.5, 1, 1.5, 2, 3]
@@ -94,8 +94,8 @@ function Scaler({ recipe, scale, setScale, t, tr, lang }) {
   const [have, setHave] = useState('')
   const chosen = raw ? measured.find((i) => i.raws.includes(raw)) : null
 
-  const base = baseRingSize(recipe) || 16
-  const start = () => ({ shape: 'round', d: base, w: 20, l: 30 })
+  const start = () => ({ shape: 'round', d: 16, w: 20, l: 30, ...basePan(recipe) })
+  const base = panKey(start())
   const [from, setFrom] = useState(start)
   const [to, setTo] = useState(start)
   useEffect(() => {

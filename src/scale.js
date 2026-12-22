@@ -63,15 +63,15 @@ export function scaleStep(text, f, lang) {
   return scaleWeighed(text, f, lang)
 }
 
-// The ring or mould size the recipe is written for, read from its method.
-export function baseRingSize(recipe) {
+// The ring or mould size mentioned in the method (English or Croatian).
+function baseRingSize(recipe) {
   const counts = new Map()
-  const re = /(\d{1,2}(?:[.,]\d)?)\s?cm(?:\s+in)?\s+diameter|diameter\s+(?:of\s+)?(\d{1,2})\s?cm|Ø\s?(\d{1,2}(?:[.,]\d)?)/gi
+  const re = /(\d{1,2}(?:[.,]\d)?)\s?cm(?:\s+in)?\s+diameter|diameter\s+(?:of\s+)?(\d{1,2})\s?cm|Ø\s?(\d{1,2}(?:[.,]\d)?)|(\d{1,2}(?:[.,]\d)?)\s?cm\s+(?:u\s+)?promjer|(?:promjer|okrugl)[^\d.]{0,30}(\d{1,2}(?:[.,]\d)?)\s?cm/gi
   for (const c of recipe.components || [])
     for (const s of [...(c.steps || []), ...(c.ingredients || [])]) {
       for (const m of s.matchAll(re)) {
-        const v = num(m[1] || m[2] || m[3])
-        if (v >= 6 && v <= 30) counts.set(v, (counts.get(v) || 0) + 1)
+        const v = num(m[1] || m[2] || m[3] || m[4] || m[5])
+        if (v >= 6 && v <= 45) counts.set(v, (counts.get(v) || 0) + 1)
       }
     }
   if (!counts.size) return null
@@ -79,4 +79,22 @@ export function baseRingSize(recipe) {
   const repeated = [...counts.entries()].filter(([, n]) => n > 1).map(([v]) => v)
   if (repeated.length) return Math.max(...repeated)
   return [...counts.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0][0]
+}
+
+const RECT = /(\d{1,2}(?:[.,]\d)?)\s?(?:cm\s?)?[×x]\s?(\d{1,2}(?:[.,]\d)?)\s?cm/i
+const rect = (m) => ({ shape: 'rect', w: Math.min(num(m[1]), num(m[2])), l: Math.max(num(m[1]), num(m[2])) })
+
+// The tin the recipe is written for: the size given under servings ("35 × 20 cm
+// tin", "23 cm tart tin"), else the one in the method. Null when none is given.
+export function basePan(recipe) {
+  const servings = (recipe.servings || '').split('(')[0]
+  let m = servings.match(RECT)
+  if (m) return rect(m)
+  m = servings.match(/(\d{1,2}(?:[.,]\d)?)\s?cm/i)
+  if (m) return { shape: 'round', d: num(m[1]) }
+  const d = baseRingSize(recipe)
+  if (d) return { shape: 'round', d }
+  for (const c of recipe.components || [])
+    for (const s of c.steps || []) if ((m = s.match(RECT))) return rect(m)
+  return null
 }
