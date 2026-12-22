@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import CakeArt, { layerLegend, CardArt } from './CakeArt.jsx'
 import { useLang } from './i18n.jsx'
 import { Journal, ShoppingList, useBakes } from './RecipeExtras.jsx'
 import { SaveToList } from './Favorites.jsx'
 import { storeEnabled } from './store.js'
-import { baseRingSize, scaleIngredient, scaleStep } from './scale.js'
+import { baseRingSize, formatAmount, scaleIngredient, scaleStep } from './scale.js'
+import { shoppingList } from './shopping.js'
 
 const MULTIPLIERS = [0.5, 1, 1.5, 2, 3]
 const multLabel = { 0.5: '½×', 1: '1×', 1.5: '1½×', 2: '2×', 3: '3×' }
@@ -61,7 +62,38 @@ function PanInput({ label, pan, onChange, t }) {
   )
 }
 
-function Scaler({ recipe, scale, setScale, t }) {
+// One number to scale by. Cream, water and purées are listed partly in g and
+// partly in ml; those weigh about the same, so they count together.
+function measure(totals) {
+  const by = Object.fromEntries(totals || [])
+  if (by[''] && totals.length > 1) return null // "110 g + ½ egg" has no single total
+  if (by.g && by.ml) return { unit: 'g / ml', total: by.g + by.ml }
+  for (const u of ['g', 'ml', 'cup']) if (by[u]) return { unit: u, total: by[u] }
+  if (by.tbsp) return { unit: 'tbsp', total: by.tbsp + (by.tsp || 0) / 3 }
+  if (by['žlica']) return { unit: 'žlica', total: by['žlica'] + (by['žličica'] || 0) / 3 }
+  for (const u of ['tsp', 'žličica', '']) if (by[u]) return { unit: u, total: by[u] }
+  return null
+}
+
+// What she can scale by: every ingredient with a measurable amount, using the
+// total across all elements. `raw` is the untranslated line, so the choice
+// survives switching language.
+function useMeasured(recipe, tr, lang) {
+  return useMemo(
+    () =>
+      shoppingList(recipe, tr, lang)
+        .map((i) => ({ ...i, ...measure(i.totals) }))
+        .filter((i) => i.total > 0),
+    [recipe, tr, lang],
+  )
+}
+
+function Scaler({ recipe, scale, setScale, t, tr, lang }) {
+  const measured = useMeasured(recipe, tr, lang)
+  const [raw, setRaw] = useState('')
+  const [have, setHave] = useState('')
+  const chosen = raw ? measured.find((i) => i.raws.includes(raw)) : null
+
   const base = baseRingSize(recipe) || 16
   const start = () => ({ shape: 'round', d: base, w: 20, l: 30 })
   const [from, setFrom] = useState(start)
@@ -69,10 +101,34 @@ function Scaler({ recipe, scale, setScale, t }) {
   useEffect(() => {
     setFrom(start())
     setTo(start())
+    setRaw('')
+    setHave('')
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [recipe.id, base])
+  // Totals can group slightly differently per language; keep her amount exact.
+  useEffect(() => {
+    if (chosen && n(have) > 0) setScale(n(have) / chosen.total)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chosen?.total])
+  const clearIngredient = () => {
+    setRaw('')
+    setHave('')
+  }
+  const pickIngredient = (key) => {
+    const item = measured.find((i) => i.key === key)
+    if (!item) return reset()
+    setTo({ ...from })
+    setRaw(item.raws[0])
+    // Start from what the page shows now, ready to be overtyped.
+    setHave(String(Math.round(item.total * scale * 100) / 100))
+  }
+  const changeHave = (v) => {
+    setHave(v)
+    if (n(v) > 0) setScale(n(v) / chosen.total)
+  }
   const panActive = panKey(from) !== panKey(to)
   const pick = (f, tt) => {
+    clearIngredient()
     setFrom(f)
     setTo(tt)
     const a = area(f)
@@ -81,9 +137,18 @@ function Scaler({ recipe, scale, setScale, t }) {
     setScale(panKey(f) === panKey(tt) ? 1 : Math.round((b / a) * 100) / 100)
   }
   const reset = () => {
+    clearIngredient()
     setTo({ ...from })
     setScale(1)
   }
+  const note = scale !== 1 && (
+    <p className="small scaled-note">
+      {t('scaledNote', formatAmount(scale, lang))}{' '}
+      <button className="link" onClick={reset}>
+        {t('original')}
+      </button>
+    </p>
+  )
   return (
     <div className="scaler">
       <h2 className="mini-title">{t('scaleLabel')}</h2>
@@ -93,6 +158,7 @@ function Scaler({ recipe, scale, setScale, t }) {
             key={m}
             className={'chip' + (!panActive && scale === m ? ' on' : '')}
             onClick={() => {
+              clearIngredient()
               setTo({ ...from })
               setScale(m)
             }}
@@ -101,27 +167,51 @@ function Scaler({ recipe, scale, setScale, t }) {
           </button>
         ))}
       </div>
+      {measured.length > 0 && (
+        <>
+          <p className="small pan-title" id="by-ingredient">{t('byIngredient')}</p>
+          <div className="scaler-row by-ingredient">
+            <select value={chosen?.key || ''} aria-labelledby="by-ingredient" onChange={(e) => pickIngredient(e.target.value)}>
+              <option value="">{t('chooseIngredient')}</option>
+              {measured.map((i) => (
+                <option key={i.key} value={i.key}>
+                  {i.name} ({i.amount})
+                </option>
+              ))}
+            </select>
+            {chosen && (
+              <label className="have">
+                <span className="small">{t('iHave')}</span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="any"
+                  value={have}
+                  onFocus={(e) => e.target.select()}
+                  onChange={(e) => changeHave(e.target.value)}
+                />
+                <span className="small">{chosen.unit}</span>
+              </label>
+            )}
+          </div>
+          {chosen && note}
+        </>
+      )}
       <p className="small pan-title">{t('byPan')}</p>
       <div className="pans">
         <PanInput label={t('panFrom')} pan={from} onChange={(f) => pick(f, to)} t={t} />
         <span className="pan-arrow" aria-hidden="true">→</span>
         <PanInput label={t('panTo')} pan={to} onChange={(tt) => pick(from, tt)} t={t} />
       </div>
-      {scale !== 1 && (
-        <p className="small scaled-note">
-          {t('scaledNote', scale)}{' '}
-          <button className="link" onClick={reset}>
-            {t('original')}
-          </button>
-        </p>
-      )}
+      {!chosen && note}
     </div>
   )
 }
 
 function scaleServings(text, f) {
   if (f === 1 || !text) return text
-  return text.replace(/^(\d+)/, (n) => String(Math.max(1, Math.round(n * f))))
+  return text.replace(/^(\d+)(?!\d|\s*(?:[×x]|cm))/, (n) => String(Math.max(1, Math.round(n * f))))
 }
 
 const PLURAL = { entremet: 'entremets', tart: 'tarts', kolac: 'kolaci', keks: 'keksi' }
@@ -256,7 +346,7 @@ export default function RecipeView({ recipe, recipes, onOpen, canEdit, entry, us
             )}
           </ol>
 
-          <Scaler recipe={recipe} scale={scale} setScale={setScale} t={t} />
+          <Scaler recipe={recipe} scale={scale} setScale={setScale} t={t} tr={tr} lang={lang} />
 
           <div className="tools">
             {storeEnabled && <SaveToList recipe={recipe} user={user} lists={lists} onSignIn={onSignIn} />}

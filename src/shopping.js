@@ -20,7 +20,7 @@ const UNITS = [
 const unitOf = (w) => (UNITS.find(([re]) => re.test(w)) || [])[1]
 
 const AMOUNT = String.raw`(?:\d+\s+\d+\/\d+|\d+\s*[½¼¾⅓⅔]|\d+\/\d+|[½¼¾⅓⅔]|\d+(?:[.,]\d+)?)`
-const LEAD = new RegExp(String.raw`^(?:(a|an|one|jedan|jedna)\s+|(${AMOUNT})(?:\s*\((\d+(?:[.,]\d+)?)\))?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*)`, 'i')
+const LEAD = new RegExp(String.raw`^(?:(a|an|one|jedan|jedna)\s+(?!little\b|few\b|bit\b)|(${AMOUNT})(?:\s*\((\d+(?:[.,]\d+)?)\))?(?:\s*-\s*\d+(?:[.,]\d+)?)?\s*)`, 'i')
 const MORE = new RegExp(String.raw`^\s*(?:and|plus|\+|i)\s+(${AMOUNT})\s*([^\s\d]+)\s+`, 'i')
 
 // Words that describe how an ingredient is prepared, not what to buy.
@@ -113,9 +113,10 @@ export function shoppingList(recipe, prep = (s) => s, lang = 'en') {
         continue
       }
       const key = keyOf(p.name, lang)
-      const g = groups.get(key) || { names: new Map(), totals: new Map(), lines: 0, gelatine: key === 'gelatine' }
+      const g = groups.get(key) || { names: new Map(), totals: new Map(), raws: [], lines: 0, gelatine: key === 'gelatine' }
       g.names.set(p.name, (g.names.get(p.name) || 0) + 1)
       for (const [u, v] of p.parts) g.totals.set(u, (g.totals.get(u) || 0) + v)
+      g.raws.push(raw)
       g.lines++
       groups.set(key, g)
     }
@@ -125,14 +126,14 @@ export function shoppingList(recipe, prep = (s) => s, lang = 'en') {
   for (const [key, g] of groups) {
     let name = [...g.names.keys()].sort((a, b) => b.length - a.length)[0]
     if (g.gelatine) name = lang === 'hr' ? 'listići želatine' : 'gelatine sheets'
-    const amount = [...g.totals.entries()]
-      .sort((a, b) => UNIT_ORDER.indexOf(a[0]) - UNIT_ORDER.indexOf(b[0]))
+    const totals = [...g.totals.entries()].sort((a, b) => UNIT_ORDER.indexOf(a[0]) - UNIT_ORDER.indexOf(b[0]))
+    const amount = totals
       .map(([u, v]) => {
         const n = formatAmount(v, lang, u)
         return u ? `${n} ${u}` : n
       })
       .join(' + ')
-    items.push({ key, amount, name, count: g.lines })
+    items.push({ key, amount, name, count: g.lines, totals, raws: g.raws })
   }
   items.sort((a, b) => a.name.localeCompare(b.name, lang))
   for (const [label, n] of other) items.push({ key: 'o' + label, amount: n > 1 ? `${n}×` : '', name: label, count: n })

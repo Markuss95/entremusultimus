@@ -585,6 +585,11 @@ li.done { color: var(--done); text-decoration: line-through; text-decoration-col
 }
 .chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .scaler select { font: inherit; font-size: 0.9rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; color: var(--ink); }
+.recipe-intro { min-width: 0; }
+.by-ingredient select { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.have { display: inline-flex; align-items: center; gap: 8px; }
+.have input { width: 84px; font: inherit; font-size: 0.95rem; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; background: #fff; color: var(--ink); -moz-appearance: textfield; appearance: textfield; }
+.have input::-webkit-inner-spin-button, .have input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .scaled-note { margin: 12px 0 0; padding: 10px 12px; background: var(--blush); border-radius: 6px; color: var(--ink); }
 .pan-title { margin: 16px 0 8px; }
 .pans { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }

@@ -43,6 +43,9 @@ export function scaleIngredient(line, f, lang) {
   if (!m) return scaleWeighed(line, f, lang)
   const after = line.slice(m[0].length)
   const unit = (after.match(/^\s*(g|ml|kg|l)\b/i) || [])[1]?.toLowerCase()
+  // "1.5 (75 g) eggs": the bracket is the weight, not the same number again.
+  const weight = m[0].match(/\(\d+(?:[.,]\d+)?\s*(?:g|ml)\)/i)
+  if (weight) return `${formatAmount(parseAmount(m[1]) * f, lang)} ${scaleWeighed(weight[0], f, lang)}${scaleWeighed(after, f, lang)}`
   const value = m[2] ? num(m[2]) : parseAmount(m[1])
   let lead = formatAmount(value * f, lang, unit)
   if (m[3]) lead += '-' + formatAmount(num(m[3]) * f, lang, unit)
