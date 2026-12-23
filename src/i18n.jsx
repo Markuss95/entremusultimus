@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import enDict from './data/recipes.en.json'
 
 // Croatian plural forms: 1 recept, 2–4 recepta, 5+ recepata (11–14 take the last form).
 const hrPlural = (n, one, few, many) => {
@@ -337,12 +338,14 @@ export function LangProvider({ children }) {
     }
   }, [])
 
-  // Recipe text: English is the source, Croatian comes from the dictionary.
+  // Recipe text: mostly written in English, with Croatian from the dictionary.
+  // Recipes added in the app in Croatian get their English from recipes.en.json.
   const tr = useCallback(
     (s) => {
-      if (lang !== 'hr' || !dict || !s) return s
-      if (s.startsWith('§')) return '§' + (dict[s.slice(1).trim()] ?? s.slice(1))
-      return dict[s] ?? dict[s.trim()] ?? s
+      const d = lang === 'hr' ? dict : enDict
+      if (!d || !s) return s
+      if (s.startsWith('§')) return '§' + (d[s.slice(1).trim()] ?? s.slice(1))
+      return d[s] ?? d[s.trim()] ?? s
     },
     [lang, dict],
   )
@@ -359,6 +362,9 @@ export function LangProvider({ children }) {
   const value = useMemo(() => ({ lang, setLang, t, tr }), [lang, setLang, t, tr])
   return <LangContext.Provider value={value}>{children}</LangContext.Provider>
 }
+
+// Flavours typed in Croatian join the English one, so each has a single filter.
+export const englishTags = (tags) => [...new Set((tags || []).map((x) => enDict[x] ?? x))]
 
 export const useLang = () => useContext(LangContext)
 

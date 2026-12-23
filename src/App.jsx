@@ -3,7 +3,7 @@ import baseRecipes from './data/recipes.json'
 import RecipeList from './RecipeList.jsx'
 import RecipeView from './RecipeView.jsx'
 import RecipeEditor from './RecipeEditor.jsx'
-import { LangSwitch, useLang } from './i18n.jsx'
+import { LangSwitch, englishTags, useLang } from './i18n.jsx'
 import { store, storeEnabled } from './store.js'
 import { HeaderListsLink, ListsPage, useLists } from './Favorites.jsx'
 
@@ -93,7 +93,8 @@ export default function App() {
   const recipes = useMemo(() => {
     const byId = new Map(baseRecipes.map((r) => [r.id, r]))
     const added = []
-    for (const r of remote) {
+    for (const saved of remote) {
+      const r = { ...saved, tags: englishTags(saved.tags) }
       if (baseIds.has(r.id)) byId.set(r.id, { ...r, edited: true })
       else added.push({ ...r, custom: true })
     }

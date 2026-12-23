@@ -49,7 +49,8 @@ An ingredient starting with `§` is shown as a small subheading (e.g. "§Dry ing
 The app is in English by default, with a Croatian switch (EN | HR) in the header that is remembered on the device.
 Interface text lives in `src/i18n.jsx`. Recipe text is translated through `src/data/recipes.hr.json`, which maps each
 English string in `recipes.json` to its Croatian version and is loaded only when Croatian is picked. If you add or
-edit a recipe, add the new English strings and their translations there too; anything missing falls back to English.
+edit a recipe, add the new English strings and their translations there too; anything missing shows as it was written.
+Recipes written in Croatian in the app get their English text from `src/data/recipes.en.json` (Croatian → English).
 
 ## Editing, notes and the shopping list
 
